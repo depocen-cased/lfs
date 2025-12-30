@@ -1,0 +1,1153 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{book}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+\usepackage{booktabs}
+\usepackage{amsthm}
+\makeatletter
+\def\thm@space@setup{%
+  \thm@preskip=8pt plus 2pt minus 4pt
+  \thm@postskip=\thm@preskip
+}
+\makeatother
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Labor Force Survey Codebook},
+  pdfauthor={DEPOCEN},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Labor Force Survey Codebook}
+\author{DEPOCEN}
+\date{}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\chapter*{Labor Force Survey Codebook}\label{labor-force-survey-codebook}
+\addcontentsline{toc}{chapter}{Labor Force Survey Codebook}
+
+\textbf{Development and Polcies Research Center (DEPOCEN)}
+
+\emph{Ver. 1.0 (December 2025)}
+
+\section*{What is this codebook?}\label{what-is-this-codebook}
+\addcontentsline{toc}{section}{What is this codebook?}
+
+As you may know about administrative data in Vietnam and other developing countries, data quality and consistency can vary significantly across different survey waves. This inconsistency poses challenges in usage and reproducibility for researchers in various social science fields, especially economics. The Vietnam Labor Force Survey (LFS), one of the main administrative data sources in Vietnam, is no exception to this issue.
+
+We develop this codebook to address these challenges by providing consistent cleaning code and a usage guideline for the dataset. This codebook aims to: (1) help researchers at DEPOCEN and elsewhere better understand and use the LFS dataset consistently for research and consultancy purposes; (2) promote efforts for transparency and reproducibility.
+
+We believe that sharing this resource with the broader research community can enhance transparency and reproducibility in studies utilizing the LFS data. Therefore, we decided to publish this codebook as an open-access resource.
+
+\section*{Team and contributors}\label{team-and-contributors}
+\addcontentsline{toc}{section}{Team and contributors}
+
+This codebook was primarily developed by DEPOCEN's researchers: Manh-Duc Doan (PI), Viet Lien Nguyen, and Ngoc Anh Nguyen (supervisor). We would like to thank Ngoc-Minh Nguyen and Ma Hai Doan for their cleaning code and main variable list.
+
+We are grateful for the comments and support of other DEPOCEN researchers, including Ha My Bui, Quang Thanh Tran, Le Vu Huy, and Tuong Vy Phan.
+
+\section*{Contact us}\label{contact-us}
+\addcontentsline{toc}{section}{Contact us}
+
+The Labor Force Survey Data is collected annually and frequently used for empirical research. We aim to regularly revise this codebook to correct and update this resource so that it remains a living document and a helpful tool for economics researchers. Please send us your comments and suggestions, or let us know if this codebook has been useful to you in any way, at:
+
+\texttt{duc.doan@depocen.org} \emph{(Manh-Duc Doan, PI of ver. 1.0)}
+
+We'd love to hear from you!
+
+This is the version \textbf{1.0}, published in \emph{26 Dec 2025 (monthly updated).}
+
+\section*{License}\label{license}
+\addcontentsline{toc}{section}{License}
+
+All content in this codebook is licensed under a \href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International License}, which permits non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.
+
+Concerning the datasets, since the data resources are not publicly available, they are considered DEPOCEN's property. Only DEPOCEN's staff can directly access the data. For data access outside DEPOCEN, you may read FAQs for more details.
+
+\chapter{Introduction}\label{intro}
+
+\section{Overview about Labour Force Survey Data}\label{overview}
+
+The Vietnam Labour Force Survey (LFS) is a nationally representative sample survey implemented as part of the country's national statistical program. Its primary objective is to collect detailed data on the labor market participation of the population aged 15 and older, as well as to monitor the labor activities of individuals aged 5 to 17 to assess child labor issues. Conducted by the General Statistics Office of Vietnam (GSO)---increasingly referred to in international contexts as the National Statistics Office (NSO)---the survey serves as the principal source for compiling national statistical indicators on employment, unemployment, underemployment, and worker earnings.
+
+The survey was conducted first in 2006-2007 by Ministry of Labor, Invalids and Social Affairs (MOLISA). Since 2010, the survey has been conducted annually by GSO with the standardized methodology and questionnaire design and the technical support from the International Labour Organization (ILO).
+
+\subsection{Questionnaire structure}\label{questionnaire}
+
+The LFS questionnaires are structured around core modules that remain consistent across years to ensure comparability, alongside special modules that are introduced periodically to address specific policy concerns or emerging labor market trends. You can find the full questionnaires \href{https://drive.google.com/drive/folders/1DHuvU_jMIa_jwt7CMZHqqPNyOPc5iQPz}{here}.
+
+\subsubsection{Core Modules}\label{core-modules}
+
+The core modules serve as the foundation of the survey, capturing essential demographic and employment data.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Key information collected
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Part 1 & Characteristics of household's members & Relationship to household head, sex, month/year of birth, age, ethnicity (added in later years), and residency status (present in Vietnam or abroad). \\
+Part 2 & Characteristics of respondents & Marital status, duration of residence, migration history (previous residence, reasons for moving), education level (highest degree/certificate obtained), and vocational training. \\
+Part 3 & Employment status & Labor market participation in the last 7 days (working for pay/profit, temporary absence, reasons for not working), agricultural activities for family use, and job search activities. \\
+Part 4 & The main job & Details on the main job (occupation, industry, economic sector, employment status), type of labor contract, social insurance participation, hours worked, and monthly income (wage/salary). \\
+Part 5 & Secondary job & Information on secondary jobs (industry, hours worked, income), total hours worked across all jobs, and underemployment status (desire and availability to work more hours). \\
+Part 6 & Unemployment and inactivity & Job search behavior (methods, duration), availability for work, reasons for not seeking work (e.g., schooling, disability, discouraged workers), and previous employment history for those currently unemployed. \\
+\end{longtable}
+}
+
+\subsubsection{Special Modules}\label{special-modules}
+
+While the core structure remains stable, the questionnaire evolves to capture specific socioeconomic contexts.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Special Module Description
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Informal employment & 2011 & Included specific questions on identifying informal employment characteristics. \\
+Skill mismatch & 2017 & Added Section C to check if workers' jobs match their training field/level. \\
+Migration & 2018 & Detailed questions on migration history (origin, reason) and previous job history. \\
+Covid-19 & 2021 \& 2022 & Added a dedicated module ``Impact of Covid-19 Pandemic'' to assess how the pandemic affected employment status (job loss, reduced hours, income changes) and coping strategies (government support, changing jobs). \\
+IT application in job & 2022 & Introduced specific questions regarding Information Technology (IT) application in work (online selling, remote work) to measure digital transformation in the labor market. \\
+Living standard & 2023 & Added a module on ``Household Living Status'' to gather data on household income sources, expenditure patterns, access to social services, and food security. \\
+\end{longtable}
+}
+
+Recent surveys (e.g., 2021, 2022) have expanded Part 2 to include detailed questions on household members working or residing abroad, capturing migration flows and remittances.
+
+\subsection{Survey methodology}\label{methodology}
+
+\subsubsection{Target population}\label{target-population}
+
+The survey targets the population aged 15 years and older residing in Vietnam. In addition, specific questions assess the labor activities of children aged 5 to 17 years to monitor child labor, though the primary labor force indicators focus on the working-age population (15+).
+
+\subsubsection{Sampling strategy}\label{sampling-strategy}
+
+The LFS sample is drawn from the master sampling frame established by the Population and Housing Census, which is updated every ten years. For example, the 2010-2020 surveys were based on the 2009 Census frame, while surveys from 2021 onwards utilize the 2019 Census frame. You may check the specific documentation for each survey year, as stratum definitions and primary sampling units (PSUs) may differ.
+
+For the most recent round, the 2025 survey cycle, the sampling method is a stratified two-stage design:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Stage 1 (Enumeration Areas): The primary sampling units are Enumeration Areas (EAs) defined during the 2019 Census. EAs selected in previous years are often retained to ensure continuity.
+\item
+  Stage 2 (Households): Households are selected from within these EAs using systematic random sampling.
+\end{enumerate}
+
+\subsubsection{Data collection}\label{data-collection}
+
+\begin{itemize}
+\item
+  Respondent: Information is collected directly from respondents via face-to-face interviews. In cases where a household member is absent, a proxy respondent (usually the household head or a knowledgeable adult) may provide information, though direct response is preferred for accuracy regarding income and hours worked.
+\item
+  Reference Period: The reference period for employment status is generally the last 7 days preceding the interview date. Income questions typically refer to the last month.
+\item
+  Frequency: Since 2010, the GSO conducts the survey monthly, with results aggregated to produce quarterly and annual estimates.
+\end{itemize}
+
+\subsubsection{Key definitions}\label{key-definitions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Employed:
+\end{enumerate}
+
+\begin{itemize}
+\item
+  Prior to 2021: Persons aged 15+ who worked for at least 1 hour in the reference week for pay, profit, or family gain (including producing agricultural products for self-consumption if significant).
+\item
+  From 2021 onwards (ICLS 19 standards): Persons aged 15+ who worked for at least 1 hour for pay or profit. Those engaged exclusively in the production of goods and services for their own family's use (subsistence farming, livestock, construction) are excluded from the employed category and classified as ``Own-use production workers''.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Unemployed: Persons aged 15+ who met three criteria: (1) did not work during the reference period, (2) were available for work, and (3) had actively sought work.
+\item
+  Underemployed: Employed persons who worked fewer than 35 hours per week, wanted to work more hours, and were available to do so.
+\end{enumerate}
+
+\chapter{How we do it?}\label{how-we-do-it}
+
+Conducting longitudinal analysis using the Vietnam Labour Force Survey (LFS) presents several challenges due to structural changes in the survey design and administrative adjustments over time. Researchers must address the following inconsistencies when harmonizing data across multiple years. In this section, we present some problems and how we deal with them.
+
+\section{Get started}\label{get-started}
+
+\subsection{Folder organization}\label{folder-organization}
+
+We use Stata and R (forthcoming) for data cleaning and processing. We organize and recommend organizing the working folder as follows:
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sub-folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Action
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{00\_archived} & Archived folder & Just store no more unnecessary things \\
+\texttt{01\_dofiles} & Code in Stata to clean the datasets & Run master.do only to modify cleaning \\
+\texttt{02\_raw} & Raw dataset in Stata (.dta) format & Do not modify \\
+\texttt{03\_temp} & Temporary files & Do not modify \\
+\texttt{04\_clean} & Cleaned data in Stata (.dta) format & Download and use \\
+\texttt{05\_codebook} & Questionnaire and codebook & Access questionnaire and codebook here \\
+\end{longtable}
+}
+
+Before running any do-files, please set up the working directory by running the code below:
+
+\subsection{Setting up the environment}\label{setting-up-the-environment}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} SETUP DIRECTORY {-}{-}{-}}
+\KeywordTok{if} \StringTok{"\textasciigrave{}c(username)\textquotesingle{}"}\NormalTok{ == }\StringTok{"usename"}\NormalTok{ \{ }\CommentTok{// IMPORTANT: Replace your username and your directory path here to re{-}run}
+    \KeywordTok{global}\NormalTok{ root         }\StringTok{"/Users/username/GoogleDrive/DEPOCEN Data/LFS"}
+    \KeywordTok{global}\NormalTok{ dofiles      }\StringTok{"01\_dofiles"}
+    \KeywordTok{global}\NormalTok{ raw          }\StringTok{"02\_raw"}
+    \KeywordTok{global}\NormalTok{ temp         }\StringTok{"03\_temp"}
+    \KeywordTok{global} \KeywordTok{clean}        \StringTok{"04\_clean"}
+    \KeywordTok{global} \KeywordTok{codebook}     \StringTok{"05\_codebook"}
+\NormalTok{\}}
+
+\NormalTok{cd }\StringTok{"$root"}
+
+\NormalTok{* List }\KeywordTok{of} \OtherTok{all}\NormalTok{ years to process}
+\KeywordTok{local}\NormalTok{ years 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 }\CommentTok{// IMPORTANT: We use local these years to clean from 2010 to 2023 in a loop, you just need keep years that you want to clean (note that you need run all code when use \textasciigrave{}local\textasciigrave{} or change it to \textasciigrave{}global\textasciigrave{})}
+\CommentTok{/*{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-} */}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Inconsistent variable names}\label{inconsistent-variable-names}
+
+Variable names and the ordering of questions frequently change between survey waves. For instance, the variable for \texttt{age} may be coded as \texttt{m1c2} in one year and \texttt{c02} in another. To facilitate analysis, we have compiled comprehensive metadata mapping variable names and labels for each year, which is available in the \texttt{metadata/} folder.
+
+To have a look on variable names and value labels for each year, you can run the following code:
+
+\subsection*{Create codebook}\label{create-codebook}
+\addcontentsline{toc}{subsection}{Create codebook}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{**\# 0. CREATE CODEBOOK}
+\NormalTok{* {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\KeywordTok{foreach} \FunctionTok{y} \KeywordTok{of} \KeywordTok{local}\NormalTok{ years \{}
+\NormalTok{    * Create }\KeywordTok{codebook}\NormalTok{ following World Bank standard}
+\NormalTok{    cap iecodebook }\KeywordTok{template} \KeywordTok{using} \StringTok{"$codebook/codebook\_\textasciigrave{}y\textquotesingle{}.xlsx"}\NormalTok{, }\KeywordTok{replace}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Choosing the list of variables for cleaning}\label{choosing-the-list-of-variables-for-cleaning}
+
+Although the LFS questionnaire are rich in information, we only select a subset of variables that are commonly used in empirical research (as using as control variables). The selected variables are listed in the table below:
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Originial name (2023)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Consistent name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Label
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Identification} & & \\
+matinh & province & Province \\
+mahuyen & district & District \\
+maxa & commune & Commune \\
+madiaban & ea & Enumeration Area (EA) \\
+thangdt & survey\_month & Survey Month \\
+soho & indv\_id & Individual ID \\
+ttnt & rural & Urban / Rural Area \\
+final\_w & weight & Sample Weight \\
+region6 & region6 & Region (6 regions) \\
+region8 & region8 & Region (8 regions) \\
+\textbf{Demographics} & & \\
+c02 & gender & Age (Years) \\
+kinh & kinh & Ethnicity (Kinh majority) \\
+c06 & live\_vietnam & Currently residing in Vietnam \\
+c08 & marital\_stt & Marital status \\
+\textbf{Education \& training} & & \\
+c21 & educ & Highest General Education Level \\
+c23b & field\_training & Field of Training Code \\
+c23c & grad\_year & Year of Graduation \\
+c22a & driver\_license & Primary Vocational / Driving License \\
+c22b & vocational\_training & Intermediate Professional \\
+c22c & college & College degree \\
+c22d & university & University degree \\
+c22e & master & Post-graduate degree \\
+c22f & doctor & PhD / Doctorate \\
+\textbf{Employment status} & & \\
+c25 & employed & Worked for pay/profit (at least 1h in last 7 days) \\
+c26 & having\_biz & Self-employed/Business for income (last 7 days) \\
+c27 & unpaid\_job & Unpaid family work (last 7 days) \\
+hdkt19 & hdkt & Employment Status (Labor Force Status) \\
+tuoild & working\_age & Working Age Population \\
+\textbf{Main job characteristics} & & \\
+c47b & occupation\_id & Occupation code (ISCO) \\
+c49b & industry\_id & Industry code (VSIC) \\
+c50 & firm\_type & Type of ownership \\
+c51 & emp\_status & Business registration status \\
+c56 & position & Employment position \\
+c57 & contract\_type & Type of labor contract \\
+c60 & years\_exp & Job tenure (years) \\
+c52 & working\_hours & Actual Hours Worked (last 7 days) \\
+informal\_employment & informal\_emp & Informal employment status \\
+\textbf{Wage \& insurance} & & \\
+c54 & monthly\_wage & Total monthly wage (VND) \\
+c55 & mainjob\_wage & Specific wage/salary (main job) \\
+c58 & social\_insurance & Social insurance participation \\
+c59 & insurance\_type & Type of Social Insurance (Mandatory/Voluntary) \\
+\end{longtable}
+}
+
+The list of selected variables, along with their standardized names and labels, are stored in the \href{https://docs.google.com/spreadsheets/d/1FV-XVXdlQ4xWuPtSuf9BuwxyR8YNBTO0/edit?gid=1680090484\#gid=1680090484}{\texttt{lfs\_metadata.xlsx}} file in the \texttt{codebook/} folder. If you want to change the list of variables, just change the column choice to \texttt{1} to add more variables.
+
+\subsection*{Automatically generate the cleaning codes}\label{automatically-generate-the-cleaning-codes}
+\addcontentsline{toc}{subsection}{Automatically generate the cleaning codes}
+
+This code will help you to automatically choose and rename variables following the list of variables that you choose in \href{https://docs.google.com/spreadsheets/d/1FV-XVXdlQ4xWuPtSuf9BuwxyR8YNBTO0/edit?gid=1680090484\#gid=1680090484}{\texttt{lfs\_metadata.xlsx}}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{**\# 1. SELECT, RENAME AND APPEND}
+\NormalTok{* {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{import excel }\StringTok{"$codebook/lfs\_metadata.xlsx"}\NormalTok{, sheet(}\StringTok{"codebook"}\NormalTok{) firstrow }\KeywordTok{clear}
+
+\KeywordTok{foreach} \FunctionTok{y} \KeywordTok{of} \KeywordTok{local}\NormalTok{ years \{}
+    \KeywordTok{preserve} 
+    
+\NormalTok{    cap }\KeywordTok{confirm} \KeywordTok{variable}\NormalTok{ choice}\OtherTok{\textasciigrave{}y\textquotesingle{}}
+    \KeywordTok{if} \DataTypeTok{\_rc}\NormalTok{ \{}
+        \KeywordTok{restore}
+        \KeywordTok{display} \KeywordTok{as} \KeywordTok{error} \StringTok{"Skipping \textasciigrave{}y\textquotesingle{} {-} Metadata column choice\textasciigrave{}y\textquotesingle{} not found."}
+        \KeywordTok{continue}
+\NormalTok{    \}}
+
+\NormalTok{    * Keep only selected variables}
+    \KeywordTok{keep} \KeywordTok{if}\NormalTok{ choice == 1}
+    
+\NormalTok{    * Drop }\BaseNTok{rows}\NormalTok{ where the }\KeywordTok{variable} \BaseNTok{name} \KeywordTok{for} \KeywordTok{this}\NormalTok{ specific }\FunctionTok{year}\NormalTok{ is }\FunctionTok{missing}
+    \KeywordTok{drop} \KeywordTok{if} \FunctionTok{missing}\NormalTok{(lfs}\OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{)}
+    
+    \KeywordTok{local} \KeywordTok{N}\NormalTok{ = \_N }
+    
+\NormalTok{    * Initialize the file}
+\NormalTok{    file open myfile }\KeywordTok{using} \StringTok{"$temp/rename\_\textasciigrave{}y\textquotesingle{}.do"}\NormalTok{, write }\BaseNTok{text} \KeywordTok{replace}
+    
+\NormalTok{    * Initialize }\OtherTok{list} \KeywordTok{of}\NormalTok{ standardized variables to }\KeywordTok{keep}
+    \KeywordTok{local}\NormalTok{ vars\_to\_keep }\StringTok{""}
+
+\NormalTok{    * {-}{-}{-} PASS 2: RENAME {-}{-}{-}}
+\NormalTok{    file write myfile }\StringTok{"* {-}{-}{-} Renaming Variables {-}{-}{-}"} \DataTypeTok{\_n}
+    
+\NormalTok{    forval i = 1/}\OtherTok{\textasciigrave{}N\textquotesingle{}}\NormalTok{ \{}
+        \KeywordTok{local}\NormalTok{ std\_var   = }\BaseNTok{name}\NormalTok{[}\OtherTok{\textasciigrave{}i\textquotesingle{}}\NormalTok{]}
+        \KeywordTok{local}\NormalTok{ raw\_var   = lfs}\OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{[}\OtherTok{\textasciigrave{}i\textquotesingle{}}\NormalTok{]}
+        
+\NormalTok{        * Write Rename Command}
+        \KeywordTok{local}\NormalTok{ ren\_cmd = }\StringTok{\textasciigrave{}"}\NormalTok{cap }\KeywordTok{ren} \OtherTok{\textasciigrave{}raw\_var\textquotesingle{}} \OtherTok{\textasciigrave{}std\_var\textquotesingle{}}\StringTok{"\textquotesingle{}}
+\StringTok{        file write myfile \textasciigrave{}"}\OtherTok{\textasciigrave{}ren\_cmd\textquotesingle{}}\StringTok{"\textquotesingle{} \_n}
+\StringTok{        }
+\StringTok{        * Accumulate list of variables to keep}
+\StringTok{        local vars\_to\_keep "}\OtherTok{\textasciigrave{}vars\_to\_keep\textquotesingle{}} \OtherTok{\textasciigrave{}std\_var\textquotesingle{}}\StringTok{"}
+\StringTok{    \}}
+\StringTok{    }
+\StringTok{    file write myfile "" \_n }
+
+\StringTok{    * {-}{-}{-} PASS 3: KEEP ONLY SELECTED VARIABLES {-}{-}{-}}
+\StringTok{    file write myfile "}\NormalTok{* {-}{-}{-} Robust Keep {-}{-}{-}}\StringTok{" \_n}
+\StringTok{    file write myfile "}\NormalTok{local target\_vars }\StringTok{" (char(34)) "}\OtherTok{\textasciigrave{}vars\_to\_keep\textquotesingle{}}\StringTok{" (char(34)) \_n}
+\StringTok{    file write myfile "}\NormalTok{local final\_keep\_list}\StringTok{" \_n}
+\StringTok{    file write myfile "}\NormalTok{foreach v }\KeywordTok{of} \KeywordTok{local}\NormalTok{ target\_vars \{}\StringTok{" \_n}
+\StringTok{    file write myfile "}\NormalTok{    cap }\KeywordTok{confirm} \KeywordTok{variable} \StringTok{" (char(96)) "}\NormalTok{v}\StringTok{" (char(39)) \_n}
+\StringTok{    file write myfile "}    \KeywordTok{if} \DataTypeTok{\_rc}\NormalTok{ == 0 \{}\StringTok{" \_n}
+\StringTok{    file write myfile "}        \KeywordTok{local}\NormalTok{ final\_keep\_list }\StringTok{" (char(96)) "}\NormalTok{final\_keep\_list}\StringTok{" (char(39)) "} \StringTok{" (char(96)) "}\NormalTok{v}\StringTok{" (char(39)) \_n}
+\StringTok{    file write myfile "}\NormalTok{    \}}\StringTok{" \_n}
+\StringTok{    file write myfile "}\NormalTok{\}}\StringTok{" \_n}
+\StringTok{    }
+\StringTok{    file write myfile "}\NormalTok{if }\StringTok{" (char(34)) (char(96)) "}\NormalTok{final\_keep\_list}\StringTok{" (char(39)) (char(34)) "}\NormalTok{ != }\StringTok{" (char(34)) (char(34)) "}\NormalTok{ \{}\StringTok{" \_n}
+\StringTok{    file write myfile "}    \KeywordTok{keep} \StringTok{" (char(96)) "}\NormalTok{final\_keep\_list}\StringTok{" (char(39)) \_n}
+\StringTok{    file write myfile "}\NormalTok{\}}\StringTok{" \_n}
+\StringTok{    }
+\StringTok{    file close myfile}
+\StringTok{    restore}
+\StringTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{Execute the automatic cleaning dofiles}\label{execute-the-automatic-cleaning-dofiles}
+\addcontentsline{toc}{subsection}{Execute the automatic cleaning dofiles}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} EXECUTE RENAME \& DESTRING {-}{-}{-}}
+\KeywordTok{foreach} \FunctionTok{y} \KeywordTok{of} \KeywordTok{local}\NormalTok{ years \{}
+    \KeywordTok{display} \KeywordTok{as} \BaseNTok{text} \StringTok{"Loading Raw Data for \textasciigrave{}y\textquotesingle{}..."}
+\NormalTok{    * Robust File Loading (Try common }\BaseNTok{name}\NormalTok{ variations)}
+    \KeywordTok{local}\NormalTok{ file\_found 0}
+    \KeywordTok{foreach}\NormalTok{ fname }\KeywordTok{in} \StringTok{"LFS\textasciigrave{}y\textquotesingle{}.dta"} \StringTok{"LFS \textasciigrave{}y\textquotesingle{}.dta"} \StringTok{"LFS\_\textasciigrave{}y\textquotesingle{}.dta"} \StringTok{"lfs\textasciigrave{}y\textquotesingle{}.dta"}\NormalTok{ \{}
+\NormalTok{        cap }\KeywordTok{confirm}\NormalTok{ file }\StringTok{"$raw/\textasciigrave{}fname\textquotesingle{}"}
+        \KeywordTok{if} \DataTypeTok{\_rc}\NormalTok{ == 0 \{}
+            \KeywordTok{use} \StringTok{"$raw/\textasciigrave{}fname\textquotesingle{}"}\NormalTok{, }\KeywordTok{clear}
+            \KeywordTok{local}\NormalTok{ file\_found 1}
+            \KeywordTok{break}
+\NormalTok{        \}}
+\NormalTok{    \}}
+    
+    \KeywordTok{if} \OtherTok{\textasciigrave{}file\_found\textquotesingle{}}\NormalTok{ == 0 \{}
+        \KeywordTok{display} \KeywordTok{as} \KeywordTok{error} \StringTok{"  {-}\textgreater{} Error: Could not find raw file for \textasciigrave{}y\textquotesingle{}. Skipping."}
+        \KeywordTok{continue}
+\NormalTok{    \}}
+    
+\NormalTok{    * Run the generated }\KeywordTok{do}\NormalTok{{-}file}
+    \KeywordTok{do} \StringTok{"$temp/rename\_\textasciigrave{}y\textquotesingle{}.do"}
+    
+    \KeywordTok{rename}\NormalTok{ *, }\FunctionTok{lower}
+    
+\NormalTok{    * Destring}
+    \KeywordTok{foreach} \KeywordTok{var} \KeywordTok{of} \KeywordTok{varlist} \DataTypeTok{\_all}\NormalTok{ \{}
+\NormalTok{        cap }\KeywordTok{destring} \OtherTok{\textasciigrave{}var\textquotesingle{}}\NormalTok{, }\KeywordTok{replace}
+\NormalTok{    \}}
+    
+\NormalTok{    cap }\KeywordTok{drop}\NormalTok{ AGE }\CommentTok{// Exist overlap variables in some years}
+\NormalTok{    cap }\KeywordTok{drop} \FunctionTok{year}
+    \KeywordTok{gen} \FunctionTok{year}\NormalTok{ = }\OtherTok{\textasciigrave{}y\textquotesingle{}}
+    
+    \KeywordTok{save} \StringTok{"$temp/LFS\textasciigrave{}y\textquotesingle{}\_Renamed.dta"}\NormalTok{, }\KeywordTok{replace}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Inconsistent in specific values}\label{inconsistent-in-specific-values}
+
+In many cases, the value labels for categorical variables change over survey waves. For example, the coding for employment status or education levels may differ between survey waves.
+
+We also deal with these problems in the cleaning process to standardize the datasets across years through a loop.
+
+\subsection*{Define consitent value labels}\label{define-consitent-value-labels}
+\addcontentsline{toc}{subsection}{Define consitent value labels}
+
+First, we define a consistent set of label values across year, so that we clean each year to harmonize to this benchmark. Note that you can modify the set of label it as you want.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{foreach} \FunctionTok{y} \KeywordTok{of} \KeywordTok{local}\NormalTok{ years \{}
+    \KeywordTok{display} \KeywordTok{as} \BaseNTok{text} \StringTok{"Cleaning Year: \textasciigrave{}y\textquotesingle{}"}
+    
+\NormalTok{    cap }\KeywordTok{confirm}\NormalTok{ file }\StringTok{"$temp/LFS\textasciigrave{}y\textquotesingle{}\_Renamed.dta"}
+    \KeywordTok{if} \DataTypeTok{\_rc}\NormalTok{ \{}
+        \KeywordTok{display} \KeywordTok{as} \KeywordTok{error} \StringTok{"  {-}\textgreater{} Skipping: Renamed file not found."}
+        \KeywordTok{continue}
+\NormalTok{    \} }\CommentTok{// Note that you need to run all code for the loop}
+
+\NormalTok{* {-}{-}{-} A. DEFINE LABELS {-}{-}{-}}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ marital\_stt 1 }\StringTok{"Never married"}\NormalTok{ 2 }\StringTok{"Married"}\NormalTok{ 3 }\StringTok{"Widowed"}\NormalTok{ 4 }\StringTok{"Divorced"}\NormalTok{ 5 }\StringTok{"Separated"}
+    \KeywordTok{label} \KeywordTok{define} \KeywordTok{contract}\NormalTok{    1 }\StringTok{"Permanent"}\NormalTok{ 2 }\StringTok{"1{-}3 years"}\NormalTok{ 3 }\StringTok{"3m{-}1y"}\NormalTok{ 4 }\StringTok{"\textless{}3m"}\NormalTok{ 5 }\StringTok{"Task{-}based"}\NormalTok{ 6 }\StringTok{"Verbal"}\NormalTok{ 7 }\StringTok{"No contract"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ firm\_type   1 }\StringTok{"Agri hh business"}\NormalTok{ 2 }\StringTok{"SOEs \& public"}\NormalTok{ 3 }\StringTok{"Cooperative"}\NormalTok{ 4 }\StringTok{"Private"}\NormalTok{ 5 }\StringTok{"FDI"}\NormalTok{ 6 }\StringTok{"Others"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ gender      1 }\StringTok{"Male"}\NormalTok{ 2 }\StringTok{"Female"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ edu\_std     1 }\StringTok{"Never attended"} \CommentTok{///}
+\NormalTok{                             2 }\StringTok{"Incomplete Primary"} \CommentTok{///}
+\NormalTok{                             3 }\StringTok{"Primary"} \CommentTok{///}
+\NormalTok{                             4 }\StringTok{"Lower Secondary"} \CommentTok{///}
+\NormalTok{                             5 }\StringTok{"High School"} \CommentTok{///}
+\NormalTok{                             6 }\StringTok{"Intermediate (Trung cap)"} \CommentTok{///}
+\NormalTok{                             7 }\StringTok{"College (Cao dang)"} \CommentTok{///}
+\NormalTok{                             8 }\StringTok{"University (Dai hoc)"} \CommentTok{///}
+\NormalTok{                             9 }\StringTok{"Post{-}graduate (Tren DH)"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ edu\_cat     1 }\StringTok{"Less than Primary"} \CommentTok{///}
+\NormalTok{                             2 }\StringTok{"Basic Education"} \CommentTok{///}
+\NormalTok{                             3 }\StringTok{"High School"} \CommentTok{///}
+\NormalTok{                             4 }\StringTok{"Vocational"} \CommentTok{///}
+\NormalTok{                             5 }\StringTok{"University/College"} \CommentTok{///}
+\NormalTok{                             6 }\StringTok{"Post{-}Grad"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ wage\_lbl    1 }\StringTok{"No income"}\NormalTok{ 2 }\StringTok{"\textless{} 1 Million"}\NormalTok{ 3 }\StringTok{"1{-}10 Million"}\NormalTok{ 4 }\StringTok{"10{-}20 Million"} \CommentTok{///}
+\NormalTok{                             5 }\StringTok{"20{-}50 Million"}\NormalTok{ 6 }\StringTok{"50{-}100 Million"}\NormalTok{ 7 }\StringTok{"\textgreater{}= 100 Million"}
+    \KeywordTok{label} \KeywordTok{define}\NormalTok{ yesno       1 }\StringTok{"Yes"}\NormalTok{ 2 }\StringTok{"No"}
+
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{values}\NormalTok{ gender gender}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{values}\NormalTok{ marital\_stt marital\_stt}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{values} \KeywordTok{contract} \KeywordTok{contract}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{values}\NormalTok{ social\_insurance yesno}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{Education variable}\label{education-variable}
+\addcontentsline{toc}{subsection}{Education variable}
+
+From 2010 to 2013, the education variable is coded on a 0-10 scale, while from 2014 to 2019, it is coded on a 1-9 scale. From 2020 onwards, the survey separates general education levels and vocational/professional degrees into different variables. We merge these to create a consistent education variable across all years.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} B. HARMONIZE EDUCATION {-}{-}{-}}
+\KeywordTok{gen}\NormalTok{ highest\_edu = .}
+    \KeywordTok{gen}\NormalTok{ edu\_category = .}
+    
+\NormalTok{    cap }\KeywordTok{confirm} \KeywordTok{variable}\NormalTok{ edu}
+    \KeywordTok{if}\NormalTok{ !}\DataTypeTok{\_rc}\NormalTok{ \{}
+\NormalTok{        * Construct 1{-}9 Scale (from 2010 to 2013, exist 0)}
+        \KeywordTok{if} \OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{ \textless{}= 2013 \{}
+            \KeywordTok{recode}\NormalTok{ edu (0=1) (1=2) (2=3) (3=4) (4=5) (5=5) (6=6) (7 8=7) (9=8) (10=9), }\KeywordTok{gen}\NormalTok{(ed\_tmp)}
+            \KeywordTok{replace}\NormalTok{ highest\_edu = ed\_tmp}
+            \KeywordTok{drop}\NormalTok{ ed\_tmp}
+\NormalTok{        \}}
+        \KeywordTok{else} \KeywordTok{if} \OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{ \textgreater{}= 2014 \& }\OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{ \textless{}= 2019 \{}
+             \KeywordTok{replace}\NormalTok{ highest\_edu = edu}
+\NormalTok{        \}}
+        \KeywordTok{else} \KeywordTok{if} \OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{ \textgreater{}= 2020 \{ }\CommentTok{// (from 2020, this variable separates into 2, we combine two)}
+            \KeywordTok{replace}\NormalTok{ highest\_edu = edu }
+\NormalTok{            * Update with Vocational/Technical Degrees (Highest wins)}
+            \KeywordTok{foreach}\NormalTok{ v }\KeywordTok{in}\NormalTok{ vocational\_training college university master doctor \{}
+\NormalTok{                cap }\KeywordTok{confirm} \KeywordTok{variable} \OtherTok{\textasciigrave{}v\textquotesingle{}}
+                \KeywordTok{if}\NormalTok{ !}\DataTypeTok{\_rc}\NormalTok{ \{}
+                    \KeywordTok{if} \StringTok{"\textasciigrave{}v\textquotesingle{}"}\NormalTok{==}\StringTok{"vocational\_training"} \KeywordTok{replace}\NormalTok{ highest\_edu = 6 }\KeywordTok{if} \OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{ == 1}
+                    \KeywordTok{if} \StringTok{"\textasciigrave{}v\textquotesingle{}"}\NormalTok{==}\StringTok{"college"}             \KeywordTok{replace}\NormalTok{ highest\_edu = 7 }\KeywordTok{if} \OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{ == 1}
+                    \KeywordTok{if} \StringTok{"\textasciigrave{}v\textquotesingle{}"}\NormalTok{==}\StringTok{"university"}          \KeywordTok{replace}\NormalTok{ highest\_edu = 8 }\KeywordTok{if} \OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{ == 1}
+                    \KeywordTok{if} \StringTok{"\textasciigrave{}v\textquotesingle{}"}\NormalTok{==}\StringTok{"master"}\NormalTok{ | }\StringTok{"\textasciigrave{}v\textquotesingle{}"}\NormalTok{==}\StringTok{"doctor"} \KeywordTok{replace}\NormalTok{ highest\_edu = 9 }\KeywordTok{if} \OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{ == 1}
+\NormalTok{                \}}
+\NormalTok{            \}}
+\NormalTok{        \}}
+        \KeywordTok{replace}\NormalTok{ highest\_edu = . }\KeywordTok{if}\NormalTok{ highest\_edu == 99}
+        
+\NormalTok{        * Construct 1{-}6 Category}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 1 }\KeywordTok{if}\NormalTok{ highest\_edu \textless{}= 2}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 2 }\KeywordTok{if}\NormalTok{ highest\_edu == 3 | highest\_edu == 4}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 3 }\KeywordTok{if}\NormalTok{ highest\_edu == 5}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 4 }\KeywordTok{if}\NormalTok{ highest\_edu == 6}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 5 }\KeywordTok{if}\NormalTok{ highest\_edu == 7 | highest\_edu == 8}
+        \KeywordTok{replace}\NormalTok{ edu\_category = 6 }\KeywordTok{if}\NormalTok{ highest\_edu == 9}
+\NormalTok{    \}}
+    \KeywordTok{label} \KeywordTok{values}\NormalTok{ highest\_edu edu\_std}
+    \KeywordTok{label} \KeywordTok{values}\NormalTok{ edu\_category edu\_cat}
+    
+\NormalTok{    * Drop temporary education variables}
+\NormalTok{    cap }\KeywordTok{drop}\NormalTok{ edu driver\_license vocational\_training college university master doctor}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{Firm type variable}\label{firm-type-variable}
+\addcontentsline{toc}{subsection}{Firm type variable}
+
+From 2015, the firm type code changed from 8 categories to 12 categories (more detailed). We harmonize this variable into a consistent and simple firm type variable across all years. We code it into 6 types, including: (1) Agricultural household business, (2) State-owned enterprises \& public sector, (3) Cooperatives, (4) Private sector, (5) Foreign Direct Investment (FDI), and (6) Others (only for 2018+).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} C. HARMONIZE FIRM TYPE {-}{-}{-}}
+\NormalTok{    cap }\KeywordTok{confirm} \KeywordTok{variable}\NormalTok{ firm\_type}
+    \KeywordTok{if}\NormalTok{ !}\DataTypeTok{\_rc}\NormalTok{ \{}
+         \KeywordTok{gen}\NormalTok{ firm\_type\_clean = .}
+         \KeywordTok{summarize}\NormalTok{ firm\_type, }\KeywordTok{detail}
+         \KeywordTok{local}\NormalTok{ max\_val = }\FunctionTok{r}\NormalTok{(}\FunctionTok{max}\NormalTok{)}
+         
+\NormalTok{         * Detailed Codes (1{-}13) found }\KeywordTok{in}\NormalTok{ many years}
+         \KeywordTok{if} \OtherTok{\textasciigrave{}max\_val\textquotesingle{}}\NormalTok{ \textgreater{} 6 \{ }
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 1 }\KeywordTok{if} \FunctionTok{inlist}\NormalTok{(firm\_type, 1,2,3)}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 3 }\KeywordTok{if}\NormalTok{ firm\_type == 4}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 4 }\KeywordTok{if} \FunctionTok{inlist}\NormalTok{(firm\_type, 5,6)}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 2 }\KeywordTok{if} \FunctionTok{inlist}\NormalTok{(firm\_type, 7,8,9,10,11)}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 5 }\KeywordTok{if}\NormalTok{ firm\_type == 12 | firm\_type == 11 }\CommentTok{// Check year specifics if strictly needed}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 6 }\KeywordTok{if}\NormalTok{ firm\_type \textgreater{}= 13}
+\NormalTok{         \}}
+         \KeywordTok{else}\NormalTok{ \{}
+\NormalTok{            * Simple Codes (1{-}6)}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 1 }\KeywordTok{if} \FunctionTok{inlist}\NormalTok{(firm\_type, 1,2)}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 3 }\KeywordTok{if}\NormalTok{ firm\_type == 3}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 4 }\KeywordTok{if}\NormalTok{ firm\_type == 4}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 2 }\KeywordTok{if}\NormalTok{ firm\_type == 5}
+            \KeywordTok{replace}\NormalTok{ firm\_type\_clean = 5 }\KeywordTok{if}\NormalTok{ firm\_type == 6}
+\NormalTok{         \}}
+         \KeywordTok{drop}\NormalTok{ firm\_type }
+         \KeywordTok{ren}\NormalTok{ firm\_type\_clean firm\_type}
+         \KeywordTok{label} \KeywordTok{values}\NormalTok{ firm\_type firm\_type}
+\NormalTok{    \}}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection*{Wage variable}\label{wage-variable}
+\addcontentsline{toc}{subsection}{Wage variable}
+
+This wage variable is constructed as a categorical variable from 2019 to 2022, the rest of years is in continuous format (VND). So that we create a consistent wage variable in category format for all years.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} D. HARMONIZE WAGE {-}{-}{-}}
+    \KeywordTok{gen}\NormalTok{ wage\_group = .}
+    \KeywordTok{gen} \KeywordTok{double}\NormalTok{ wage\_amount = . }
+
+\NormalTok{    cap }\KeywordTok{confirm} \KeywordTok{variable}\NormalTok{ monthly\_wage}
+    \KeywordTok{if}\NormalTok{ !}\DataTypeTok{\_rc}\NormalTok{ \{}
+        
+\NormalTok{        * DETECT DATA TYPE (Continuous vs Categorical)}
+        \KeywordTok{summarize}\NormalTok{ monthly\_wage, }\KeywordTok{detail}
+        \KeywordTok{local}\NormalTok{ max\_val = }\FunctionTok{r}\NormalTok{(}\FunctionTok{max}\NormalTok{)}
+        
+\NormalTok{        * CASE A: CONTINUOUS DATA (}\FunctionTok{e}\NormalTok{.g. 2010{-}2018, 2023)}
+        \KeywordTok{if} \OtherTok{\textasciigrave{}max\_val\textquotesingle{}}\NormalTok{ \textgreater{} 100 \{}
+            \KeywordTok{display} \KeywordTok{as} \BaseNTok{text} \StringTok{"  {-}\textgreater{} Year \textasciigrave{}y\textquotesingle{}: Detected CONTINUOUS wage data."}
+            
+\NormalTok{            * 1. Clean Amount: Filter out small integer codes}
+            \KeywordTok{replace}\NormalTok{ wage\_amount = monthly\_wage }\KeywordTok{if}\NormalTok{ monthly\_wage \textgreater{}= 100}
+            
+\NormalTok{            * 2. Calculate Wage Group}
+            \KeywordTok{gen} \KeywordTok{double}\NormalTok{ wage\_temp = wage\_amount * 1000}
+            
+            \KeywordTok{replace}\NormalTok{ wage\_group = 1 }\KeywordTok{if}\NormalTok{ monthly\_wage \textless{}= 0 }
+            \KeywordTok{replace}\NormalTok{ wage\_group = 2 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{} 0 \& wage\_temp \textless{} 1000000}
+            \KeywordTok{replace}\NormalTok{ wage\_group = 3 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{}= 1000000 \& wage\_temp \textless{} 10000000}
+            \KeywordTok{replace}\NormalTok{ wage\_group = 4 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{}= 10000000 \& wage\_temp \textless{} 20000000}
+            \KeywordTok{replace}\NormalTok{ wage\_group = 5 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{}= 20000000 \& wage\_temp \textless{} 50000000}
+            \KeywordTok{replace}\NormalTok{ wage\_group = 6 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{}= 50000000 \& wage\_temp \textless{} 100000000}
+            \KeywordTok{replace}\NormalTok{ wage\_group = 7 }\KeywordTok{if}\NormalTok{ wage\_temp \textgreater{}= 100000000 \& wage\_temp \textless{} .}
+            
+            \KeywordTok{drop}\NormalTok{ wage\_temp}
+\NormalTok{        \}}
+        
+\NormalTok{        * CASE B: CATEGORICAL DATA (}\FunctionTok{e}\NormalTok{.g. 2019{-}2022)}
+        \KeywordTok{else}\NormalTok{ \{}
+            \KeywordTok{display} \KeywordTok{as} \BaseNTok{text} \StringTok{"  {-}\textgreater{} Year \textasciigrave{}y\textquotesingle{}: Detected CATEGORICAL wage data."}
+            \KeywordTok{replace}\NormalTok{ wage\_group = monthly\_wage }\KeywordTok{if}\NormalTok{ monthly\_wage \textgreater{}= 1 \& monthly\_wage \textless{}= 7}
+\NormalTok{        \}}
+\NormalTok{    \}}
+
+    \KeywordTok{label} \KeywordTok{values}\NormalTok{ wage\_group wage\_lbl}
+\NormalTok{    cap }\KeywordTok{drop}\NormalTok{ monthly\_wage}
+    \KeywordTok{rename}\NormalTok{ wage\_amount monthly\_wage}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Outliers and invalid codes}\label{outliers-and-invalid-codes}
+
+There are some obvious outliers and invalid codes in the datasets that we need to clean. For example, negative values in age, working hours, or monthly wage. We deal with these problems in the cleaning process to set them as missing values.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} E. CLEAN OUTLIERS \& INVALID CODES {-}{-}{-}}
+\NormalTok{    * Survey months (Should }\KeywordTok{be}\NormalTok{ 1{-}12)}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ survey\_month = . }\KeywordTok{if}\NormalTok{ !}\FunctionTok{inrange}\NormalTok{(survey\_month, 1, 12)}
+    
+\NormalTok{    * Marital status (9/0 often unknown)}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ marital\_stt = . }\KeywordTok{if}\NormalTok{ marital\_stt == 9 | marital\_stt == 0}
+    
+\NormalTok{    * Education}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ edu = . }\KeywordTok{if}\NormalTok{ edu == 99}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ graduate\_year = . }\KeywordTok{if}\NormalTok{ graduate\_year \textless{} 1950 | graduate\_year \textgreater{} 2024}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ training\_field = . }\KeywordTok{if}\NormalTok{ training\_field == 0}
+    
+\NormalTok{    * Working hours (\textgreater{}112 is physically unlikely 16h*7d)}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ working\_hours = . }\KeywordTok{if}\NormalTok{ working\_hours \textgreater{} 112}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ working\_hours = . }\KeywordTok{if}\NormalTok{ working\_hours == 99 \& }\OtherTok{\textasciigrave{}y\textquotesingle{}}\NormalTok{ \textless{}= 2011}
+    
+\NormalTok{    * IDs (Outliers)}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ occupation\_id = . }\KeywordTok{if}\NormalTok{ occupation\_id \textgreater{} 99999 | occupation\_id \textless{} 0}
+\NormalTok{    cap }\KeywordTok{replace}\NormalTok{ industry\_id = . }\KeywordTok{if}\NormalTok{ industry\_id \textgreater{} 99999 | industry\_id \textless{} 0}
+    
+\NormalTok{    * Employment (Only 1=Yes, 2=No)}
+    \KeywordTok{foreach}\NormalTok{ v }\KeywordTok{in}\NormalTok{ employed having\_biz unpaid\_job \{}
+\NormalTok{        cap }\KeywordTok{replace} \OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{ = . }\KeywordTok{if}\NormalTok{ !}\FunctionTok{inlist}\NormalTok{(}\OtherTok{\textasciigrave{}v\textquotesingle{}}\NormalTok{, 1, 2)}
+\NormalTok{    \}}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Inconsistent in location code}\label{inconsistent-in-location-code}
+
+The number and level of administrative units has changed over time since the late 1980s. In most cases the changing of provincial boundaries was either a splitting or aggregating of existing provinces as opposed to districts being reallocated between provinces. The location codes also change within surveys and across data sources.
+
+\emph{Consult this \href{https://danhmuchanhchinh.nso.gov.vn/Doi_Chieu_Moi.aspx}{website} for the updates and comparision from GSO.}
+
+In these datasets, we have a dataset on consistent location across year to deal with this problem.
+
+\subsection*{Consistent location mapping}\label{consistent-location-mapping}
+\addcontentsline{toc}{subsection}{Consistent location mapping}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+
+\end{Highlighting}
+\end{Shaded}
+
+\section{Inconsistent in industry codes}\label{inconsistent-in-industry-codes}
+
+Vietnam statistics office has changed industry classification system over time. In total, we have three times of change in industry code in administrative data. First, in 1998, from ISIC Rev.~2 to ISIC Rev.~3. Second change in 2007, from ISIC Rev.~3 to VSIC 2007. The lastest change in 2018 is the updated version of VSIC, VSIC 2018.
+
+The datasets include a mapping file to convert industry codes from different years to a consistent classification.
+
+You can also consult Brian McCaig notes on this problem \href{https://sites.google.com/site/briandmccaig/notes-on-vhlsss}{here}.
+
+\subsection*{Consistent industry code mapping}\label{consistent-industry-code-mapping}
+\addcontentsline{toc}{subsection}{Consistent industry code mapping}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+
+\end{Highlighting}
+\end{Shaded}
+
+\section{Final step}\label{final-step}
+
+Finally, we do the final cleaning and labeling for all variables, and save the cleaned dataset for each year.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* {-}{-}{-} }\FunctionTok{F}\NormalTok{. LABEL, ORDER VARIABLES {-}{-}{-}}
+
+\NormalTok{    * Administrative \& Identification}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ province      }\StringTok{"Province / City"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ district      }\StringTok{"District"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ commune       }\StringTok{"Commune"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ ea            }\StringTok{"Enumeration Area (EA)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ survey\_month  }\StringTok{"Survey Month"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ hhid          }\StringTok{"Household ID"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ indv\_id       }\StringTok{"Person ID (Line number)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ rural         }\StringTok{"Urban / Rural Area"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable} \KeywordTok{weight}        \StringTok{"Survey Weight"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ region6       }\StringTok{"Economic Region (6 Regions)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ region8       }\StringTok{"Economic Region (8 Regions)"}
+
+\NormalTok{    * Demographics}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ hhh\_rel       }\StringTok{"Relationship to Household Head"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ gender        }\StringTok{"Gender"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ age           }\StringTok{"Age (Solar Year)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ dob\_m         }\StringTok{"Month of Birth"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ dob\_y         }\StringTok{"Year of Birth"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ kinh          }\StringTok{"Ethnicity (1=Kinh, 2=Other)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ live\_vietnam  }\StringTok{"Currently residing in Vietnam"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ marital\_stt   }\StringTok{"Marital Status"}
+
+\NormalTok{    * Education}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ edu           }\StringTok{"Highest General Education Level (Raw)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ highest\_edu   }\StringTok{"Highest Education Level (Harmonized 1{-}9)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ edu\_category  }\StringTok{"Education Category (Harmonized 1{-}6)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ training\_field }\StringTok{"Field of Training (Code)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ graduate\_year }\StringTok{"Year of Graduation"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ driver\_license    }\StringTok{"Has Primary Vocational / Driving License"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ vocational\_training }\StringTok{"Has Intermediate Professional Degree"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ college       }\StringTok{"Has College Degree"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ university    }\StringTok{"Has University Degree"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ master        }\StringTok{"Has Master Degree"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ doctor        }\StringTok{"Has PhD / Doctorate"}
+
+\NormalTok{    * Employment Status}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ employed      }\StringTok{"Worked for pay/profit in last 7 days"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ having\_biz    }\StringTok{"Self{-}employed/Business in last 7 days"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ unpaid\_job    }\StringTok{"Unpaid family work in last 7 days"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ emp\_old\_def   }\StringTok{"Employed (Harmonized Pre{-}2021 Definition)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ break\_2021    }\StringTok{"Dummy: 2021+ Survey (ICLS{-}19 Break)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ hdkt          }\StringTok{"Employment Status (Derived)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ working\_age   }\StringTok{"Working Age Population"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ informal\_emp  }\StringTok{"Informal Employment Status"}
+
+\NormalTok{    * Main Job Characteristics}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ occupation\_id }\StringTok{"Occupation Code (ISCO)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ industry\_id   }\StringTok{"Industry Code (VSIC)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ sector\_broad  }\StringTok{"Broad Economic Sector (Agri/Ind/Serv)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ firm\_type     }\StringTok{"Type of Ownership / Economic Sector"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ regristed\_firm }\StringTok{"Business Registration Status"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable} \BaseNTok{position}      \StringTok{"Status in Employment (Position)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable} \KeywordTok{contract}      \StringTok{"Labor Contract Type"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ years\_exp     }\StringTok{"Job Tenure (Years)"}
+
+\NormalTok{    * Income \& Hours}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ monthly\_wage  }\StringTok{"Total Monthly Income (Thousand VND)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ wage\_group    }\StringTok{"Monthly Wage Group (Categorical 1{-}7)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ mainjob\_wage  }\StringTok{"Wage from Main Job (Thousand VND)"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ working\_hours }\StringTok{"Actual Hours Worked (Last 7 days)"}
+
+\NormalTok{    * Insurance}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ social\_insurance }\StringTok{"Participates in Social Insurance"}
+\NormalTok{    cap }\KeywordTok{label} \KeywordTok{variable}\NormalTok{ insurance\_type   }\StringTok{"Type of Social Insurance"}
+    
+    
+\NormalTok{  * Order final variables (}\KeywordTok{include}\NormalTok{ edu\_category)}
+\NormalTok{    cap }\KeywordTok{order} \FunctionTok{year}\NormalTok{ province district hhid rural indv\_id }\CommentTok{///}
+\NormalTok{              gender age live\_vietnam marital\_stt }\CommentTok{///}
+\NormalTok{              highest\_edu edu\_category}
+    
+    \KeywordTok{compress}
+    \KeywordTok{save} \StringTok{"$clean/LFS\textasciigrave{}y\textquotesingle{}\_Cleaned.dta"}\NormalTok{, }\KeywordTok{replace}
+\NormalTok{\}}
+
+\KeywordTok{display} \StringTok{"\{hline\}"}
+\KeywordTok{display} \KeywordTok{as} \BaseNTok{text} \StringTok{"Done! All years clean successfully."}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Append data (optional)}\label{append-data-optional}
+
+You can append all cleaned datasets into a single file for a repeated cross-section datasets.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{* Append from 2010 to 2023}
+\KeywordTok{use} \StringTok{"$clean/LFS2023\_Cleaned.dta"}\NormalTok{, }\KeywordTok{clear}
+\KeywordTok{append} \KeywordTok{using} \StringTok{"$clean/LFS2022\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2021\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2019\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2018\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2017\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2016\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2015\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2014\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2013\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2012\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2011\_Cleaned.dta"} \CommentTok{///}
+             \StringTok{"$clean/LFS2010\_Cleaned.dta"}\NormalTok{, }\KeywordTok{force}
+            
+\KeywordTok{save} \StringTok{"$clean/LFS\_2010\_2023.dta"}\NormalTok{, }\KeywordTok{replace}
+\end{Highlighting}
+\end{Shaded}
+
+\emph{To be continued\ldots{}}
+
+\chapter{Finally, what we get?}\label{finally-what-we-get}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load necessary libraries}
+\FunctionTok{library}\NormalTok{(haven)      }\CommentTok{\# For reading Stata (.dta) files}
+\FunctionTok{library}\NormalTok{(dplyr)      }\CommentTok{\# For data manipulation}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(gtsummary)  }\CommentTok{\# For creating summary tables}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'gtsummary' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(labelled)   }\CommentTok{\# For handling variable labels}
+
+\CommentTok{\# 1. Load the dataset}
+\CommentTok{\# Update the path to where your \textquotesingle{}LFS\_2010\_2023.dta\textquotesingle{} is stored}
+\NormalTok{data\_path }\OtherTok{\textless{}{-}} \StringTok{"/Users/DucDoan/Library/CloudStorage/GoogleDrive{-}duc.doan@depocen.org/My Drive/DEPOCEN Data/LFS/04\_clean/LFS\_2010\_2023.dta"} 
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read\_dta}\NormalTok{(data\_path)}
+
+\CommentTok{\# 2. Data Preparation}
+\CommentTok{\# Convert Stata labelled variables to R factors (using the labels as values)}
+\NormalTok{df\_clean }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.labelled), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{as\_factor}\NormalTok{(.x)) }
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Select only the variables of interest for the summary}
+  \FunctionTok{select}\NormalTok{(}
+\NormalTok{    year,}
+\NormalTok{    gender, }
+\NormalTok{    rural, }
+\NormalTok{    age, }
+\NormalTok{    edu\_category,      }\CommentTok{\# Or highest\_edu}
+\NormalTok{    working\_hours, }
+\NormalTok{    monthly\_wage, }
+\NormalTok{    wage\_group}
+\NormalTok{  )}
+
+\CommentTok{\# 3. Generate Summary Statistics Table}
+\CommentTok{\# This creates a single table summarizing both categorical and continuous variables}
+\NormalTok{table\_summary }\OtherTok{\textless{}{-}}\NormalTok{ df\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{tbl\_summary}\NormalTok{(}
+    \AttributeTok{by =}\NormalTok{ year, }\CommentTok{\# Optional: Group by year to see trends over time}
+    \AttributeTok{type =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{all\_continuous}\NormalTok{() }\SpecialCharTok{\textasciitilde{}} \StringTok{"continuous2"}\NormalTok{,}
+      \FunctionTok{all\_categorical}\NormalTok{() }\SpecialCharTok{\textasciitilde{}} \StringTok{"categorical"}
+\NormalTok{    ),}
+    \AttributeTok{statistic =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{all\_continuous}\NormalTok{() }\SpecialCharTok{\textasciitilde{}} \FunctionTok{c}\NormalTok{(}\StringTok{"\{mean\} (\{sd\})"}\NormalTok{, }\StringTok{"\{min\}, \{max\}"}\NormalTok{),}
+      \FunctionTok{all\_categorical}\NormalTok{() }\SpecialCharTok{\textasciitilde{}} \StringTok{"\{n\} (\{p\}\%)"}
+\NormalTok{    ),}
+    \AttributeTok{digits =} \FunctionTok{all\_continuous}\NormalTok{() }\SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{,}
+    \AttributeTok{label =} \FunctionTok{list}\NormalTok{(}
+\NormalTok{      gender }\SpecialCharTok{\textasciitilde{}} \StringTok{"Gender"}\NormalTok{,}
+\NormalTok{      rural }\SpecialCharTok{\textasciitilde{}} \StringTok{"Area (Urban/Rural)"}\NormalTok{,}
+\NormalTok{      age }\SpecialCharTok{\textasciitilde{}} \StringTok{"Age (Years)"}\NormalTok{,}
+\NormalTok{      edu\_category }\SpecialCharTok{\textasciitilde{}} \StringTok{"Education Level"}\NormalTok{,}
+\NormalTok{      working\_hours }\SpecialCharTok{\textasciitilde{}} \StringTok{"Weekly Working Hours"}\NormalTok{,}
+\NormalTok{      monthly\_wage }\SpecialCharTok{\textasciitilde{}} \StringTok{"Monthly Wage (Thousand VND)"}\NormalTok{,}
+\NormalTok{      wage\_group }\SpecialCharTok{\textasciitilde{}} \StringTok{"Wage Group"}
+\NormalTok{    ),}
+    \AttributeTok{missing =} \StringTok{"no"} \CommentTok{\# Exclude missing values from the calculation}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{add\_n}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} \CommentTok{\# Add column with total number of non{-}missing observations}
+  \FunctionTok{bold\_labels}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The following warnings were returned during `tbl_summary()`:
+\end{verbatim}
+
+\begin{verbatim}
+## ! For variable `monthly_wage` (`year = 2021`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2021`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf
+## ! For variable `monthly_wage` (`year = 2022`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2022`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf
+## ! For variable `monthly_wage` (`year = 2023`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2023`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Print the table}
+\NormalTok{table\_summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[t]
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccccccccc}
+\toprule
+\textbf{Characteristic} & \textbf{N} & \textbf{2010}  N = 916,894\textsuperscript{\textit{1}} & \textbf{2011}  N = 1,110,457\textsuperscript{\textit{1}} & \textbf{2012}  N = 746,768\textsuperscript{\textit{1}} & \textbf{2013}  N = 747,807\textsuperscript{\textit{1}} & \textbf{2014}  N = 746,978\textsuperscript{\textit{1}} & \textbf{2015}  N = 819,537\textsuperscript{\textit{1}} & \textbf{2016}  N = 814,611\textsuperscript{\textit{1}} & \textbf{2017}  N = 825,102\textsuperscript{\textit{1}} & \textbf{2018}  N = 824,143\textsuperscript{\textit{1}} & \textbf{2019}  N = 810,577\textsuperscript{\textit{1}} & \textbf{2021}  N = 828,739\textsuperscript{\textit{1}} & \textbf{2022}  N = 203,409\textsuperscript{\textit{1}} & \textbf{2023}  N = 200,888\textsuperscript{\textit{1}} \\ 
+\midrule\addlinespace[2.5pt]
+{\bfseries Gender} & 9,595,910 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    Male &  & 448,851 (49\%) & 542,806 (49\%) & 366,108 (49\%) & 367,492 (49\%) & 367,394 (49\%) & 402,824 (49\%) & 400,470 (49\%) & 405,483 (49\%) & 405,192 (49\%) & 399,210 (49\%) & 407,546 (49\%) & 100,203 (49\%) & 99,118 (49\%) \\ 
+    Female &  & 468,043 (51\%) & 567,651 (51\%) & 380,660 (51\%) & 380,315 (51\%) & 379,584 (51\%) & 416,713 (51\%) & 414,141 (51\%) & 419,619 (51\%) & 418,951 (51\%) & 411,367 (51\%) & 421,193 (51\%) & 103,206 (51\%) & 101,770 (51\%) \\ 
+{\bfseries Area (Urban/Rural)} & 9,595,910 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    1 &  & 504,525 (55\%) & 654,977 (59\%) & 354,574 (47\%) & 356,142 (48\%) & 357,018 (48\%) & 347,843 (42\%) & 346,703 (43\%) & 351,353 (43\%) & 352,269 (43\%) & 344,556 (43\%) & 354,540 (43\%) & 87,187 (43\%) & 85,987 (43\%) \\ 
+    2 &  & 412,369 (45\%) & 455,480 (41\%) & 392,194 (53\%) & 391,665 (52\%) & 389,960 (52\%) & 471,694 (58\%) & 467,908 (57\%) & 473,749 (57\%) & 471,874 (57\%) & 466,021 (57\%) & 474,199 (57\%) & 116,222 (57\%) & 114,901 (57\%) \\ 
+{\bfseries Age (Years)} & 9,595,902 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    Mean (SD) &  & 31.2 (20.4) & 31.9 (20.4) & 32.0 (20.7) & 32.3 (20.9) & 32.7 (21.0) & 33.0 (21.3) & 33.5 (21.4) & 33.8 (21.5) & 34.3 (21.7) & 33.5 (21.6) & 34.5 (21.8) & 35.0 (21.9) & 36.1 (21.9) \\ 
+    Min, Max &  & 0.0, 95.0 & 0.0, 95.0 & 0.0, 97.0 & 0.0, 95.0 & 0.0, 95.0 & 0.0, 95.0 & 0.0, 95.0 & 0.0, 95.0 & 0.0, 103.0 & 0.0, 113.0 & 0.0, 113.0 & 0.0, 116.0 & 0.0, 109.0 \\ 
+{\bfseries Education Level} & 7,148,232 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    Less than Primary &  & 121,067 (18\%) & 143,773 (17\%) & 102,797 (18\%) & 101,340 (18\%) & 219,719 (43\%) & 107,911 (18\%) & 102,065 (17\%) & 105,218 (17\%) & 103,232 (17\%) & 90,727 (15\%) & 84,306 (13\%) & 20,336 (13\%) & 18,968 (12\%) \\ 
+    Basic Education &  & 355,261 (52\%) & 417,465 (50\%) & 285,980 (51\%) & 280,302 (50\%) & 170,986 (33\%) & 314,747 (51\%) & 315,565 (52\%) & 315,506 (51\%) & 315,483 (51\%) & 296,901 (50\%) & 324,568 (52\%) & 79,458 (52\%) & 78,575 (51\%) \\ 
+    High School &  & 106,562 (16\%) & 141,014 (17\%) & 85,650 (15\%) & 86,921 (16\%) & 71,799 (14\%) & 94,982 (15\%) & 95,260 (16\%) & 97,667 (16\%) & 99,048 (16\%) & 86,024 (14\%) & 108,389 (17\%) & 26,836 (17\%) & 27,609 (18\%) \\ 
+    Vocational &  & 13,022 (1.9\%) & 14,829 (1.8\%) & 9,484 (1.7\%) & 9,301 (1.7\%) & 8,843 (1.7\%) & 28,680 (4.7\%) & 28,557 (4.7\%) & 27,733 (4.5\%) & 26,943 (4.4\%) & 17,773 (3.0\%) & 27,312 (4.4\%) & 6,679 (4.4\%) & 6,900 (4.5\%) \\ 
+    University/College &  & 48,629 (7.1\%) & 62,159 (7.4\%) & 38,988 (7.0\%) & 40,976 (7.3\%) & 28,128 (5.5\%) & 64,282 (10\%) & 67,359 (11\%) & 68,968 (11\%) & 70,962 (11\%) & 48,915 (8.2\%) & 76,569 (12\%) & 19,215 (13\%) & 20,441 (13\%) \\ 
+    Post-Grad &  & 40,888 (6.0\%) & 61,685 (7.3\%) & 37,481 (6.7\%) & 41,269 (7.4\%) & 12,874 (2.5\%) & 3,210 (0.5\%) & 3,042 (0.5\%) & 3,247 (0.5\%) & 3,274 (0.5\%) & 53,904 (9.1\%) & 3,724 (0.6\%) & 938 (0.6\%) & 1,032 (0.7\%) \\ 
+{\bfseries Weekly Working Hours} & 5,345,246 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    Mean (SD) &  & 45.3 (10.9) & 43.9 (12.1) & 42.1 (12.1) & 41.4 (12.9) & 40.6 (13.0) & 40.6 (13.9) & 41.0 (13.2) & 39.6 (14.0) & 43.6 (12.7) & 38.9 (15.0) & 39.2 (15.3) & 38.2 (14.4) & 40.5 (12.1) \\ 
+    Min, Max &  & 1.0, 98.0 & 1.0, 98.0 & 1.0, 99.0 & 1.0, 99.0 & 1.0, 99.0 & 0.0, 99.0 & 0.0, 99.0 & 0.0, 99.0 & 0.0, 99.0 & 0.0, 99.0 & 0.0, 99.0 & 0.0, 84.0 & 0.0, 84.0 \\ 
+{\bfseries Monthly Wage (Thousand VND)} & 2,770,053 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    Mean (SD) &  & 2,468.4 (1,807.9) & 2,910.7 (1,885.1) & 3,448.0 (2,104.4) & 3,773.7 (2,107.5) & 4,083.6 (2,258.2) & 4,324.6 (6,493.5) & 4,631.5 (5,329.8) & 5,051.5 (4,928.1) & 5,515.0 (5,987.8) & 5,981.2 (5,849.8) & NA (NA) & NA (NA) & NA (NA) \\ 
+    Min, Max &  & 100.0, 300,000.0 & 100.0, 180,000.0 & 100.0, 200,000.0 & 100.0, 93,000.0 & 100.0, 120,000.0 & 100.0, 892,000.0 & 100.0, 900,490.0 & 100.0, 500,000.0 & 100.0, 900,000.0 & 100.0, 910,000.0 & Inf, -Inf & Inf, -Inf & Inf, -Inf \\ 
+{\bfseries Wage Group} & 4,628,115 &  &  &  &  &  &  &  &  &  &  &  &  &  \\ 
+    No income &  & 0 (0\%) & 879,388 (79\%) & 355 (0.2\%) & 0 (0\%) & 0 (0\%) & 81,237 (18\%) & 80,077 (17\%) & 79,958 (17\%) & 67,346 (15\%) & 53,207 (12\%) & 63,318 (15\%) & 14,089 (14\%) & 14,036 (13\%) \\ 
+    < 1 Million &  & 9,646 (5.5\%) & 9,458 (0.9\%) & 4,108 (2.8\%) & 3,295 (2.3\%) & 2,622 (1.8\%) & 41,717 (9.1\%) & 37,467 (8.1\%) & 30,621 (6.6\%) & 26,808 (5.8\%) & 22,572 (5.1\%) & 7,840 (1.9\%) & 1,608 (1.6\%) & 1,550 (1.5\%) \\ 
+    1-10 Million &  & 165,375 (94\%) & 219,708 (20\%) & 137,926 (96\%) & 139,581 (96\%) & 140,776 (96\%) & 311,035 (68\%) & 316,328 (69\%) & 322,566 (69\%) & 324,353 (70\%) & 318,484 (72\%) & 290,026 (71\%) & 72,385 (71\%) & 70,772 (68\%) \\ 
+    10-20 Million &  & 857 (0.5\%) & 1,568 (0.1\%) & 1,613 (1.1\%) & 2,158 (1.5\%) & 2,927 (2.0\%) & 18,469 (4.0\%) & 22,402 (4.9\%) & 27,885 (6.0\%) & 35,116 (7.6\%) & 43,427 (9.8\%) & 42,797 (10\%) & 12,853 (13\%) & 15,865 (15\%) \\ 
+    20-50 Million &  & 96 (<0.1\%) & 288 (<0.1\%) & 168 (0.1\%) & 181 (0.1\%) & 175 (0.1\%) & 3,418 (0.7\%) & 3,906 (0.8\%) & 5,256 (1.1\%) & 6,213 (1.3\%) & 7,205 (1.6\%) & 5,131 (1.3\%) & 1,584 (1.5\%) & 2,001 (1.9\%) \\ 
+    50-100 Million &  & 2 (<0.1\%) & 16 (<0.1\%) & 16 (<0.1\%) & 11 (<0.1\%) & 12 (<0.1\%) & 300 (<0.1\%) & 361 (<0.1\%) & 461 (<0.1\%) & 355 (<0.1\%) & 363 (<0.1\%) & 357 (<0.1\%) & 77 (<0.1\%) & 107 (0.1\%) \\ 
+    >= 100 Million &  & 3 (<0.1\%) & 4 (<0.1\%) & 1 (<0.1\%) & 0 (0\%) & 3 (<0.1\%) & 67 (<0.1\%) & 77 (<0.1\%) & 65 (<0.1\%) & 78 (<0.1\%) & 84 (<0.1\%) & 66 (<0.1\%) & 20 (<0.1\%) & 12 (<0.1\%) \\ 
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{.05em}
+\textsuperscript{\textit{1}} n (\%)\\
+\end{minipage}
+\end{table}
+
+\chapter{Research topics}\label{research-topics}
+
+\section*{Minimum wage}\label{minimum-wage}
+\addcontentsline{toc}{section}{Minimum wage}
+
+\subsection*{How to calculate minimum wage from LFS data?}\label{how-to-calculate-minimum-wage-from-lfs-data}
+\addcontentsline{toc}{subsection}{How to calculate minimum wage from LFS data?}
+
+\chapter{Other useful resources}\label{other-useful-resources}
+
+We have finished a nice book.
+
+\chapter*{FAQs}\label{faqs}
+\addcontentsline{toc}{chapter}{FAQs}
+
+\section*{How can I access the data used in this book?}\label{how-can-i-access-the-data-used-in-this-book}
+\addcontentsline{toc}{section}{How can I access the data used in this book?}
+
+DEPOCEN's staff can access data here upon request \href{https://drive.google.com/drive/folders/1sRfERbnPAqgAHVSzkzAC1GjTOPV0NUOh}{\textbf{here}}.
+
+For non-DEPOCEN staff,
+
+\bibliography{book.bib,packages.bib}
+
+\end{document}

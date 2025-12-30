@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>3 Finally, what we get? | Labor Force Survey Codebook</title>
+<meta name="author" content="DEPOCEN">
+<meta name="description" content="# Load necessary libraries library(haven)   # For reading Stata (.dta) files library(dplyr)   # For data manipulation ## ## Attaching package: 'dplyr' ## The following objects are masked from...">
+<meta name="generator" content="bookdown 0.46.2 with bs4_book()">
+<meta property="og:title" content="3 Finally, what we get? | Labor Force Survey Codebook">
+<meta property="og:type" content="book">
+<meta property="og:description" content="# Load necessary libraries library(haven)   # For reading Stata (.dta) files library(dplyr)   # For data manipulation ## ## Attaching package: 'dplyr' ## The following objects are masked from...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3 Finally, what we get? | Labor Force Survey Codebook">
+<meta name="twitter:description" content="# Load necessary libraries library(haven)   # For reading Stata (.dta) files library(dplyr)   # For data manipulation ## ## Attaching package: 'dplyr' ## The following objects are masked from...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.9.0.9002/transition.js"></script><script src="libs/bs3compat-0.9.0.9002/tabs.js"></script><script src="libs/bs3compat-0.9.0.9002/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Labor Force Survey Codebook</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Labor Force Survey Codebook</a></li>
+<li><a class="" href="intro.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="" href="how-we-do-it.html"><span class="header-section-number">2</span> How we do it?</a></li>
+<li><a class="active" href="finally-what-we-get.html"><span class="header-section-number">3</span> Finally, what we get?</a></li>
+<li><a class="" href="research-topics.html"><span class="header-section-number">4</span> Research topics</a></li>
+<li><a class="" href="other-useful-resources.html"><span class="header-section-number">5</span> Other useful resources</a></li>
+<li><a class="" href="faqs.html">FAQs</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="finally-what-we-get" class="section level1" number="3">
+<h1>
+<span class="header-section-number">3</span> Finally, what we get?<a class="anchor" aria-label="anchor" href="#finally-what-we-get"><i class="fas fa-link"></i></a>
+</h1>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Load necessary libraries</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haven.tidyverse.org">haven</a></span><span class="op">)</span>      <span class="co"># For reading Stata (.dta) files</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org">dplyr</a></span><span class="op">)</span>      <span class="co"># For data manipulation</span></span></code></pre></div>
+<pre><code>## 
+## Attaching package: 'dplyr'</code></pre>
+<pre><code>## The following objects are masked from 'package:stats':
+## 
+##     filter, lag</code></pre>
+<pre><code>## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union</code></pre>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ddsjoberg/gtsummary">gtsummary</a></span><span class="op">)</span>  <span class="co"># For creating summary tables</span></span></code></pre></div>
+<pre><code>## Warning: package 'gtsummary' was built under R version 4.5.2</code></pre>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://larmarange.github.io/labelled/">labelled</a></span><span class="op">)</span>   <span class="co"># For handling variable labels</span></span>
+<span></span>
+<span><span class="co"># 1. Load the dataset</span></span>
+<span><span class="co"># Update the path to where your 'LFS_2010_2023.dta' is stored</span></span>
+<span><span class="va">data_path</span> <span class="op">&lt;-</span> <span class="st">"/Users/DucDoan/Library/CloudStorage/GoogleDrive-duc.doan@depocen.org/My Drive/DEPOCEN Data/LFS/04_clean/LFS_2010_2023.dta"</span> </span>
+<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://haven.tidyverse.org/reference/read_dta.html">read_dta</a></span><span class="op">(</span><span class="va">data_path</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 2. Data Preparation</span></span>
+<span><span class="co"># Convert Stata labelled variables to R factors (using the labels as values)</span></span>
+<span><span class="va">df_clean</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/where.html">where</a></span><span class="op">(</span><span class="va">is.labelled</span><span class="op">)</span>, <span class="op">~</span><span class="fu"><a href="https://forcats.tidyverse.org/reference/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">.x</span><span class="op">)</span><span class="op">)</span> </span>
+<span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="co"># Select only the variables of interest for the summary</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span></span>
+<span>    <span class="va">year</span>,</span>
+<span>    <span class="va">gender</span>, </span>
+<span>    <span class="va">rural</span>, </span>
+<span>    <span class="va">age</span>, </span>
+<span>    <span class="va">edu_category</span>,      <span class="co"># Or highest_edu</span></span>
+<span>    <span class="va">working_hours</span>, </span>
+<span>    <span class="va">monthly_wage</span>, </span>
+<span>    <span class="va">wage_group</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 3. Generate Summary Statistics Table</span></span>
+<span><span class="co"># This creates a single table summarizing both categorical and continuous variables</span></span>
+<span><span class="va">table_summary</span> <span class="op">&lt;-</span> <span class="va">df_clean</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html">tbl_summary</a></span><span class="op">(</span></span>
+<span>    by <span class="op">=</span> <span class="va">year</span>, <span class="co"># Optional: Group by year to see trends over time</span></span>
+<span>    type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"continuous2"</span>,</span>
+<span>      <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html">all_categorical</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"categorical"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    statistic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"{mean} ({sd})"</span>, <span class="st">"{min}, {max}"</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html">all_categorical</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{n} ({p}%)"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    digits <span class="op">=</span> <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/select_helpers.html">all_continuous</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>,</span>
+<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>      <span class="va">gender</span> <span class="op">~</span> <span class="st">"Gender"</span>,</span>
+<span>      <span class="va">rural</span> <span class="op">~</span> <span class="st">"Area (Urban/Rural)"</span>,</span>
+<span>      <span class="va">age</span> <span class="op">~</span> <span class="st">"Age (Years)"</span>,</span>
+<span>      <span class="va">edu_category</span> <span class="op">~</span> <span class="st">"Education Level"</span>,</span>
+<span>      <span class="va">working_hours</span> <span class="op">~</span> <span class="st">"Weekly Working Hours"</span>,</span>
+<span>      <span class="va">monthly_wage</span> <span class="op">~</span> <span class="st">"Monthly Wage (Thousand VND)"</span>,</span>
+<span>      <span class="va">wage_group</span> <span class="op">~</span> <span class="st">"Wage Group"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    missing <span class="op">=</span> <span class="st">"no"</span> <span class="co"># Exclude missing values from the calculation</span></span>
+<span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_n.html">add_n</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="co"># Add column with total number of non-missing observations</span></span>
+<span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/bold_italicize_labels_levels.html">bold_labels</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## The following warnings were returned during `tbl_summary()`:</code></pre>
+<pre><code>## ! For variable `monthly_wage` (`year = 2021`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2021`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf
+## ! For variable `monthly_wage` (`year = 2022`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2022`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf
+## ! For variable `monthly_wage` (`year = 2023`) and "min" statistic: no
+##   non-missing arguments to min; returning Inf
+## ! For variable `monthly_wage` (`year = 2023`) and "max" statistic: no
+##   non-missing arguments to max; returning -Inf</code></pre>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Print the table</span></span>
+<span><span class="va">table_summary</span></span></code></pre></div>
+<div id="ckxyqcxqoj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ckxyqcxqoj table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ckxyqcxqoj thead, #ckxyqcxqoj tbody, #ckxyqcxqoj tfoot, #ckxyqcxqoj tr, #ckxyqcxqoj td, #ckxyqcxqoj th {
+  border-style: none;
+}
+
+#ckxyqcxqoj p {
+  margin: 0;
+  padding: 0;
+}
+
+#ckxyqcxqoj .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ckxyqcxqoj .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ckxyqcxqoj .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ckxyqcxqoj .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ckxyqcxqoj .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ckxyqcxqoj .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ckxyqcxqoj .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ckxyqcxqoj .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ckxyqcxqoj .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ckxyqcxqoj .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ckxyqcxqoj .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ckxyqcxqoj .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ckxyqcxqoj .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ckxyqcxqoj .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ckxyqcxqoj .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ckxyqcxqoj .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ckxyqcxqoj .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ckxyqcxqoj .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ckxyqcxqoj .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ckxyqcxqoj .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ckxyqcxqoj .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ckxyqcxqoj .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ckxyqcxqoj .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ckxyqcxqoj .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ckxyqcxqoj .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ckxyqcxqoj .gt_left {
+  text-align: left;
+}
+
+#ckxyqcxqoj .gt_center {
+  text-align: center;
+}
+
+#ckxyqcxqoj .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ckxyqcxqoj .gt_font_normal {
+  font-weight: normal;
+}
+
+#ckxyqcxqoj .gt_font_bold {
+  font-weight: bold;
+}
+
+#ckxyqcxqoj .gt_font_italic {
+  font-style: italic;
+}
+
+#ckxyqcxqoj .gt_super {
+  font-size: 65%;
+}
+
+#ckxyqcxqoj .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ckxyqcxqoj .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ckxyqcxqoj .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ckxyqcxqoj .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ckxyqcxqoj .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ckxyqcxqoj .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ckxyqcxqoj .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ckxyqcxqoj .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ckxyqcxqoj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<div class="inline-table"><table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings">
+<th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="n"><span class="gt_from_md"><strong>N</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_1">
+<span class="gt_from_md"><strong>2010</strong><br>
+N = 916,894</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_2">
+<span class="gt_from_md"><strong>2011</strong><br>
+N = 1,110,457</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_3">
+<span class="gt_from_md"><strong>2012</strong><br>
+N = 746,768</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_4">
+<span class="gt_from_md"><strong>2013</strong><br>
+N = 747,807</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_5">
+<span class="gt_from_md"><strong>2014</strong><br>
+N = 746,978</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_6">
+<span class="gt_from_md"><strong>2015</strong><br>
+N = 819,537</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_7">
+<span class="gt_from_md"><strong>2016</strong><br>
+N = 814,611</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_8">
+<span class="gt_from_md"><strong>2017</strong><br>
+N = 825,102</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_9">
+<span class="gt_from_md"><strong>2018</strong><br>
+N = 824,143</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_10">
+<span class="gt_from_md"><strong>2019</strong><br>
+N = 810,577</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_11">
+<span class="gt_from_md"><strong>2021</strong><br>
+N = 828,739</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_12">
+<span class="gt_from_md"><strong>2022</strong><br>
+N = 203,409</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_13">
+<span class="gt_from_md"><strong>2023</strong><br>
+N = 200,888</span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+    </tr></thead>
+<tbody class="gt_table_body">
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Gender</td>
+<td headers="n" class="gt_row gt_center">9,595,910</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Male</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">448,851 (49%)</td>
+<td headers="stat_2" class="gt_row gt_center">542,806 (49%)</td>
+<td headers="stat_3" class="gt_row gt_center">366,108 (49%)</td>
+<td headers="stat_4" class="gt_row gt_center">367,492 (49%)</td>
+<td headers="stat_5" class="gt_row gt_center">367,394 (49%)</td>
+<td headers="stat_6" class="gt_row gt_center">402,824 (49%)</td>
+<td headers="stat_7" class="gt_row gt_center">400,470 (49%)</td>
+<td headers="stat_8" class="gt_row gt_center">405,483 (49%)</td>
+<td headers="stat_9" class="gt_row gt_center">405,192 (49%)</td>
+<td headers="stat_10" class="gt_row gt_center">399,210 (49%)</td>
+<td headers="stat_11" class="gt_row gt_center">407,546 (49%)</td>
+<td headers="stat_12" class="gt_row gt_center">100,203 (49%)</td>
+<td headers="stat_13" class="gt_row gt_center">99,118 (49%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Female</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">468,043 (51%)</td>
+<td headers="stat_2" class="gt_row gt_center">567,651 (51%)</td>
+<td headers="stat_3" class="gt_row gt_center">380,660 (51%)</td>
+<td headers="stat_4" class="gt_row gt_center">380,315 (51%)</td>
+<td headers="stat_5" class="gt_row gt_center">379,584 (51%)</td>
+<td headers="stat_6" class="gt_row gt_center">416,713 (51%)</td>
+<td headers="stat_7" class="gt_row gt_center">414,141 (51%)</td>
+<td headers="stat_8" class="gt_row gt_center">419,619 (51%)</td>
+<td headers="stat_9" class="gt_row gt_center">418,951 (51%)</td>
+<td headers="stat_10" class="gt_row gt_center">411,367 (51%)</td>
+<td headers="stat_11" class="gt_row gt_center">421,193 (51%)</td>
+<td headers="stat_12" class="gt_row gt_center">103,206 (51%)</td>
+<td headers="stat_13" class="gt_row gt_center">101,770 (51%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Area (Urban/Rural)</td>
+<td headers="n" class="gt_row gt_center">9,595,910</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    1</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">504,525 (55%)</td>
+<td headers="stat_2" class="gt_row gt_center">654,977 (59%)</td>
+<td headers="stat_3" class="gt_row gt_center">354,574 (47%)</td>
+<td headers="stat_4" class="gt_row gt_center">356,142 (48%)</td>
+<td headers="stat_5" class="gt_row gt_center">357,018 (48%)</td>
+<td headers="stat_6" class="gt_row gt_center">347,843 (42%)</td>
+<td headers="stat_7" class="gt_row gt_center">346,703 (43%)</td>
+<td headers="stat_8" class="gt_row gt_center">351,353 (43%)</td>
+<td headers="stat_9" class="gt_row gt_center">352,269 (43%)</td>
+<td headers="stat_10" class="gt_row gt_center">344,556 (43%)</td>
+<td headers="stat_11" class="gt_row gt_center">354,540 (43%)</td>
+<td headers="stat_12" class="gt_row gt_center">87,187 (43%)</td>
+<td headers="stat_13" class="gt_row gt_center">85,987 (43%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    2</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">412,369 (45%)</td>
+<td headers="stat_2" class="gt_row gt_center">455,480 (41%)</td>
+<td headers="stat_3" class="gt_row gt_center">392,194 (53%)</td>
+<td headers="stat_4" class="gt_row gt_center">391,665 (52%)</td>
+<td headers="stat_5" class="gt_row gt_center">389,960 (52%)</td>
+<td headers="stat_6" class="gt_row gt_center">471,694 (58%)</td>
+<td headers="stat_7" class="gt_row gt_center">467,908 (57%)</td>
+<td headers="stat_8" class="gt_row gt_center">473,749 (57%)</td>
+<td headers="stat_9" class="gt_row gt_center">471,874 (57%)</td>
+<td headers="stat_10" class="gt_row gt_center">466,021 (57%)</td>
+<td headers="stat_11" class="gt_row gt_center">474,199 (57%)</td>
+<td headers="stat_12" class="gt_row gt_center">116,222 (57%)</td>
+<td headers="stat_13" class="gt_row gt_center">114,901 (57%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Age (Years)</td>
+<td headers="n" class="gt_row gt_center">9,595,902</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Mean (SD)</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">31.2 (20.4)</td>
+<td headers="stat_2" class="gt_row gt_center">31.9 (20.4)</td>
+<td headers="stat_3" class="gt_row gt_center">32.0 (20.7)</td>
+<td headers="stat_4" class="gt_row gt_center">32.3 (20.9)</td>
+<td headers="stat_5" class="gt_row gt_center">32.7 (21.0)</td>
+<td headers="stat_6" class="gt_row gt_center">33.0 (21.3)</td>
+<td headers="stat_7" class="gt_row gt_center">33.5 (21.4)</td>
+<td headers="stat_8" class="gt_row gt_center">33.8 (21.5)</td>
+<td headers="stat_9" class="gt_row gt_center">34.3 (21.7)</td>
+<td headers="stat_10" class="gt_row gt_center">33.5 (21.6)</td>
+<td headers="stat_11" class="gt_row gt_center">34.5 (21.8)</td>
+<td headers="stat_12" class="gt_row gt_center">35.0 (21.9)</td>
+<td headers="stat_13" class="gt_row gt_center">36.1 (21.9)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Min, Max</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_2" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_3" class="gt_row gt_center">0.0, 97.0</td>
+<td headers="stat_4" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_5" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_6" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_7" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_8" class="gt_row gt_center">0.0, 95.0</td>
+<td headers="stat_9" class="gt_row gt_center">0.0, 103.0</td>
+<td headers="stat_10" class="gt_row gt_center">0.0, 113.0</td>
+<td headers="stat_11" class="gt_row gt_center">0.0, 113.0</td>
+<td headers="stat_12" class="gt_row gt_center">0.0, 116.0</td>
+<td headers="stat_13" class="gt_row gt_center">0.0, 109.0</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Education Level</td>
+<td headers="n" class="gt_row gt_center">7,148,232</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Less than Primary</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">121,067 (18%)</td>
+<td headers="stat_2" class="gt_row gt_center">143,773 (17%)</td>
+<td headers="stat_3" class="gt_row gt_center">102,797 (18%)</td>
+<td headers="stat_4" class="gt_row gt_center">101,340 (18%)</td>
+<td headers="stat_5" class="gt_row gt_center">219,719 (43%)</td>
+<td headers="stat_6" class="gt_row gt_center">107,911 (18%)</td>
+<td headers="stat_7" class="gt_row gt_center">102,065 (17%)</td>
+<td headers="stat_8" class="gt_row gt_center">105,218 (17%)</td>
+<td headers="stat_9" class="gt_row gt_center">103,232 (17%)</td>
+<td headers="stat_10" class="gt_row gt_center">90,727 (15%)</td>
+<td headers="stat_11" class="gt_row gt_center">84,306 (13%)</td>
+<td headers="stat_12" class="gt_row gt_center">20,336 (13%)</td>
+<td headers="stat_13" class="gt_row gt_center">18,968 (12%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Basic Education</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">355,261 (52%)</td>
+<td headers="stat_2" class="gt_row gt_center">417,465 (50%)</td>
+<td headers="stat_3" class="gt_row gt_center">285,980 (51%)</td>
+<td headers="stat_4" class="gt_row gt_center">280,302 (50%)</td>
+<td headers="stat_5" class="gt_row gt_center">170,986 (33%)</td>
+<td headers="stat_6" class="gt_row gt_center">314,747 (51%)</td>
+<td headers="stat_7" class="gt_row gt_center">315,565 (52%)</td>
+<td headers="stat_8" class="gt_row gt_center">315,506 (51%)</td>
+<td headers="stat_9" class="gt_row gt_center">315,483 (51%)</td>
+<td headers="stat_10" class="gt_row gt_center">296,901 (50%)</td>
+<td headers="stat_11" class="gt_row gt_center">324,568 (52%)</td>
+<td headers="stat_12" class="gt_row gt_center">79,458 (52%)</td>
+<td headers="stat_13" class="gt_row gt_center">78,575 (51%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    High School</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">106,562 (16%)</td>
+<td headers="stat_2" class="gt_row gt_center">141,014 (17%)</td>
+<td headers="stat_3" class="gt_row gt_center">85,650 (15%)</td>
+<td headers="stat_4" class="gt_row gt_center">86,921 (16%)</td>
+<td headers="stat_5" class="gt_row gt_center">71,799 (14%)</td>
+<td headers="stat_6" class="gt_row gt_center">94,982 (15%)</td>
+<td headers="stat_7" class="gt_row gt_center">95,260 (16%)</td>
+<td headers="stat_8" class="gt_row gt_center">97,667 (16%)</td>
+<td headers="stat_9" class="gt_row gt_center">99,048 (16%)</td>
+<td headers="stat_10" class="gt_row gt_center">86,024 (14%)</td>
+<td headers="stat_11" class="gt_row gt_center">108,389 (17%)</td>
+<td headers="stat_12" class="gt_row gt_center">26,836 (17%)</td>
+<td headers="stat_13" class="gt_row gt_center">27,609 (18%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Vocational</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">13,022 (1.9%)</td>
+<td headers="stat_2" class="gt_row gt_center">14,829 (1.8%)</td>
+<td headers="stat_3" class="gt_row gt_center">9,484 (1.7%)</td>
+<td headers="stat_4" class="gt_row gt_center">9,301 (1.7%)</td>
+<td headers="stat_5" class="gt_row gt_center">8,843 (1.7%)</td>
+<td headers="stat_6" class="gt_row gt_center">28,680 (4.7%)</td>
+<td headers="stat_7" class="gt_row gt_center">28,557 (4.7%)</td>
+<td headers="stat_8" class="gt_row gt_center">27,733 (4.5%)</td>
+<td headers="stat_9" class="gt_row gt_center">26,943 (4.4%)</td>
+<td headers="stat_10" class="gt_row gt_center">17,773 (3.0%)</td>
+<td headers="stat_11" class="gt_row gt_center">27,312 (4.4%)</td>
+<td headers="stat_12" class="gt_row gt_center">6,679 (4.4%)</td>
+<td headers="stat_13" class="gt_row gt_center">6,900 (4.5%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    University/College</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">48,629 (7.1%)</td>
+<td headers="stat_2" class="gt_row gt_center">62,159 (7.4%)</td>
+<td headers="stat_3" class="gt_row gt_center">38,988 (7.0%)</td>
+<td headers="stat_4" class="gt_row gt_center">40,976 (7.3%)</td>
+<td headers="stat_5" class="gt_row gt_center">28,128 (5.5%)</td>
+<td headers="stat_6" class="gt_row gt_center">64,282 (10%)</td>
+<td headers="stat_7" class="gt_row gt_center">67,359 (11%)</td>
+<td headers="stat_8" class="gt_row gt_center">68,968 (11%)</td>
+<td headers="stat_9" class="gt_row gt_center">70,962 (11%)</td>
+<td headers="stat_10" class="gt_row gt_center">48,915 (8.2%)</td>
+<td headers="stat_11" class="gt_row gt_center">76,569 (12%)</td>
+<td headers="stat_12" class="gt_row gt_center">19,215 (13%)</td>
+<td headers="stat_13" class="gt_row gt_center">20,441 (13%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Post-Grad</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">40,888 (6.0%)</td>
+<td headers="stat_2" class="gt_row gt_center">61,685 (7.3%)</td>
+<td headers="stat_3" class="gt_row gt_center">37,481 (6.7%)</td>
+<td headers="stat_4" class="gt_row gt_center">41,269 (7.4%)</td>
+<td headers="stat_5" class="gt_row gt_center">12,874 (2.5%)</td>
+<td headers="stat_6" class="gt_row gt_center">3,210 (0.5%)</td>
+<td headers="stat_7" class="gt_row gt_center">3,042 (0.5%)</td>
+<td headers="stat_8" class="gt_row gt_center">3,247 (0.5%)</td>
+<td headers="stat_9" class="gt_row gt_center">3,274 (0.5%)</td>
+<td headers="stat_10" class="gt_row gt_center">53,904 (9.1%)</td>
+<td headers="stat_11" class="gt_row gt_center">3,724 (0.6%)</td>
+<td headers="stat_12" class="gt_row gt_center">938 (0.6%)</td>
+<td headers="stat_13" class="gt_row gt_center">1,032 (0.7%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Weekly Working Hours</td>
+<td headers="n" class="gt_row gt_center">5,345,246</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Mean (SD)</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">45.3 (10.9)</td>
+<td headers="stat_2" class="gt_row gt_center">43.9 (12.1)</td>
+<td headers="stat_3" class="gt_row gt_center">42.1 (12.1)</td>
+<td headers="stat_4" class="gt_row gt_center">41.4 (12.9)</td>
+<td headers="stat_5" class="gt_row gt_center">40.6 (13.0)</td>
+<td headers="stat_6" class="gt_row gt_center">40.6 (13.9)</td>
+<td headers="stat_7" class="gt_row gt_center">41.0 (13.2)</td>
+<td headers="stat_8" class="gt_row gt_center">39.6 (14.0)</td>
+<td headers="stat_9" class="gt_row gt_center">43.6 (12.7)</td>
+<td headers="stat_10" class="gt_row gt_center">38.9 (15.0)</td>
+<td headers="stat_11" class="gt_row gt_center">39.2 (15.3)</td>
+<td headers="stat_12" class="gt_row gt_center">38.2 (14.4)</td>
+<td headers="stat_13" class="gt_row gt_center">40.5 (12.1)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Min, Max</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">1.0, 98.0</td>
+<td headers="stat_2" class="gt_row gt_center">1.0, 98.0</td>
+<td headers="stat_3" class="gt_row gt_center">1.0, 99.0</td>
+<td headers="stat_4" class="gt_row gt_center">1.0, 99.0</td>
+<td headers="stat_5" class="gt_row gt_center">1.0, 99.0</td>
+<td headers="stat_6" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_7" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_8" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_9" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_10" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_11" class="gt_row gt_center">0.0, 99.0</td>
+<td headers="stat_12" class="gt_row gt_center">0.0, 84.0</td>
+<td headers="stat_13" class="gt_row gt_center">0.0, 84.0</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Monthly Wage (Thousand VND)</td>
+<td headers="n" class="gt_row gt_center">2,770,053</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Mean (SD)</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">2,468.4 (1,807.9)</td>
+<td headers="stat_2" class="gt_row gt_center">2,910.7 (1,885.1)</td>
+<td headers="stat_3" class="gt_row gt_center">3,448.0 (2,104.4)</td>
+<td headers="stat_4" class="gt_row gt_center">3,773.7 (2,107.5)</td>
+<td headers="stat_5" class="gt_row gt_center">4,083.6 (2,258.2)</td>
+<td headers="stat_6" class="gt_row gt_center">4,324.6 (6,493.5)</td>
+<td headers="stat_7" class="gt_row gt_center">4,631.5 (5,329.8)</td>
+<td headers="stat_8" class="gt_row gt_center">5,051.5 (4,928.1)</td>
+<td headers="stat_9" class="gt_row gt_center">5,515.0 (5,987.8)</td>
+<td headers="stat_10" class="gt_row gt_center">5,981.2 (5,849.8)</td>
+<td headers="stat_11" class="gt_row gt_center">NA (NA)</td>
+<td headers="stat_12" class="gt_row gt_center">NA (NA)</td>
+<td headers="stat_13" class="gt_row gt_center">NA (NA)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    Min, Max</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">100.0, 300,000.0</td>
+<td headers="stat_2" class="gt_row gt_center">100.0, 180,000.0</td>
+<td headers="stat_3" class="gt_row gt_center">100.0, 200,000.0</td>
+<td headers="stat_4" class="gt_row gt_center">100.0, 93,000.0</td>
+<td headers="stat_5" class="gt_row gt_center">100.0, 120,000.0</td>
+<td headers="stat_6" class="gt_row gt_center">100.0, 892,000.0</td>
+<td headers="stat_7" class="gt_row gt_center">100.0, 900,490.0</td>
+<td headers="stat_8" class="gt_row gt_center">100.0, 500,000.0</td>
+<td headers="stat_9" class="gt_row gt_center">100.0, 900,000.0</td>
+<td headers="stat_10" class="gt_row gt_center">100.0, 910,000.0</td>
+<td headers="stat_11" class="gt_row gt_center">Inf, -Inf</td>
+<td headers="stat_12" class="gt_row gt_center">Inf, -Inf</td>
+<td headers="stat_13" class="gt_row gt_center">Inf, -Inf</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left" style="font-weight: bold;">Wage Group</td>
+<td headers="n" class="gt_row gt_center">4,628,115</td>
+<td headers="stat_1" class="gt_row gt_center"><br></td>
+<td headers="stat_2" class="gt_row gt_center"><br></td>
+<td headers="stat_3" class="gt_row gt_center"><br></td>
+<td headers="stat_4" class="gt_row gt_center"><br></td>
+<td headers="stat_5" class="gt_row gt_center"><br></td>
+<td headers="stat_6" class="gt_row gt_center"><br></td>
+<td headers="stat_7" class="gt_row gt_center"><br></td>
+<td headers="stat_8" class="gt_row gt_center"><br></td>
+<td headers="stat_9" class="gt_row gt_center"><br></td>
+<td headers="stat_10" class="gt_row gt_center"><br></td>
+<td headers="stat_11" class="gt_row gt_center"><br></td>
+<td headers="stat_12" class="gt_row gt_center"><br></td>
+<td headers="stat_13" class="gt_row gt_center"><br></td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    No income</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">0 (0%)</td>
+<td headers="stat_2" class="gt_row gt_center">879,388 (79%)</td>
+<td headers="stat_3" class="gt_row gt_center">355 (0.2%)</td>
+<td headers="stat_4" class="gt_row gt_center">0 (0%)</td>
+<td headers="stat_5" class="gt_row gt_center">0 (0%)</td>
+<td headers="stat_6" class="gt_row gt_center">81,237 (18%)</td>
+<td headers="stat_7" class="gt_row gt_center">80,077 (17%)</td>
+<td headers="stat_8" class="gt_row gt_center">79,958 (17%)</td>
+<td headers="stat_9" class="gt_row gt_center">67,346 (15%)</td>
+<td headers="stat_10" class="gt_row gt_center">53,207 (12%)</td>
+<td headers="stat_11" class="gt_row gt_center">63,318 (15%)</td>
+<td headers="stat_12" class="gt_row gt_center">14,089 (14%)</td>
+<td headers="stat_13" class="gt_row gt_center">14,036 (13%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    &lt; 1 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">9,646 (5.5%)</td>
+<td headers="stat_2" class="gt_row gt_center">9,458 (0.9%)</td>
+<td headers="stat_3" class="gt_row gt_center">4,108 (2.8%)</td>
+<td headers="stat_4" class="gt_row gt_center">3,295 (2.3%)</td>
+<td headers="stat_5" class="gt_row gt_center">2,622 (1.8%)</td>
+<td headers="stat_6" class="gt_row gt_center">41,717 (9.1%)</td>
+<td headers="stat_7" class="gt_row gt_center">37,467 (8.1%)</td>
+<td headers="stat_8" class="gt_row gt_center">30,621 (6.6%)</td>
+<td headers="stat_9" class="gt_row gt_center">26,808 (5.8%)</td>
+<td headers="stat_10" class="gt_row gt_center">22,572 (5.1%)</td>
+<td headers="stat_11" class="gt_row gt_center">7,840 (1.9%)</td>
+<td headers="stat_12" class="gt_row gt_center">1,608 (1.6%)</td>
+<td headers="stat_13" class="gt_row gt_center">1,550 (1.5%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    1-10 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">165,375 (94%)</td>
+<td headers="stat_2" class="gt_row gt_center">219,708 (20%)</td>
+<td headers="stat_3" class="gt_row gt_center">137,926 (96%)</td>
+<td headers="stat_4" class="gt_row gt_center">139,581 (96%)</td>
+<td headers="stat_5" class="gt_row gt_center">140,776 (96%)</td>
+<td headers="stat_6" class="gt_row gt_center">311,035 (68%)</td>
+<td headers="stat_7" class="gt_row gt_center">316,328 (69%)</td>
+<td headers="stat_8" class="gt_row gt_center">322,566 (69%)</td>
+<td headers="stat_9" class="gt_row gt_center">324,353 (70%)</td>
+<td headers="stat_10" class="gt_row gt_center">318,484 (72%)</td>
+<td headers="stat_11" class="gt_row gt_center">290,026 (71%)</td>
+<td headers="stat_12" class="gt_row gt_center">72,385 (71%)</td>
+<td headers="stat_13" class="gt_row gt_center">70,772 (68%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    10-20 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">857 (0.5%)</td>
+<td headers="stat_2" class="gt_row gt_center">1,568 (0.1%)</td>
+<td headers="stat_3" class="gt_row gt_center">1,613 (1.1%)</td>
+<td headers="stat_4" class="gt_row gt_center">2,158 (1.5%)</td>
+<td headers="stat_5" class="gt_row gt_center">2,927 (2.0%)</td>
+<td headers="stat_6" class="gt_row gt_center">18,469 (4.0%)</td>
+<td headers="stat_7" class="gt_row gt_center">22,402 (4.9%)</td>
+<td headers="stat_8" class="gt_row gt_center">27,885 (6.0%)</td>
+<td headers="stat_9" class="gt_row gt_center">35,116 (7.6%)</td>
+<td headers="stat_10" class="gt_row gt_center">43,427 (9.8%)</td>
+<td headers="stat_11" class="gt_row gt_center">42,797 (10%)</td>
+<td headers="stat_12" class="gt_row gt_center">12,853 (13%)</td>
+<td headers="stat_13" class="gt_row gt_center">15,865 (15%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    20-50 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">96 (&lt;0.1%)</td>
+<td headers="stat_2" class="gt_row gt_center">288 (&lt;0.1%)</td>
+<td headers="stat_3" class="gt_row gt_center">168 (0.1%)</td>
+<td headers="stat_4" class="gt_row gt_center">181 (0.1%)</td>
+<td headers="stat_5" class="gt_row gt_center">175 (0.1%)</td>
+<td headers="stat_6" class="gt_row gt_center">3,418 (0.7%)</td>
+<td headers="stat_7" class="gt_row gt_center">3,906 (0.8%)</td>
+<td headers="stat_8" class="gt_row gt_center">5,256 (1.1%)</td>
+<td headers="stat_9" class="gt_row gt_center">6,213 (1.3%)</td>
+<td headers="stat_10" class="gt_row gt_center">7,205 (1.6%)</td>
+<td headers="stat_11" class="gt_row gt_center">5,131 (1.3%)</td>
+<td headers="stat_12" class="gt_row gt_center">1,584 (1.5%)</td>
+<td headers="stat_13" class="gt_row gt_center">2,001 (1.9%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    50-100 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">2 (&lt;0.1%)</td>
+<td headers="stat_2" class="gt_row gt_center">16 (&lt;0.1%)</td>
+<td headers="stat_3" class="gt_row gt_center">16 (&lt;0.1%)</td>
+<td headers="stat_4" class="gt_row gt_center">11 (&lt;0.1%)</td>
+<td headers="stat_5" class="gt_row gt_center">12 (&lt;0.1%)</td>
+<td headers="stat_6" class="gt_row gt_center">300 (&lt;0.1%)</td>
+<td headers="stat_7" class="gt_row gt_center">361 (&lt;0.1%)</td>
+<td headers="stat_8" class="gt_row gt_center">461 (&lt;0.1%)</td>
+<td headers="stat_9" class="gt_row gt_center">355 (&lt;0.1%)</td>
+<td headers="stat_10" class="gt_row gt_center">363 (&lt;0.1%)</td>
+<td headers="stat_11" class="gt_row gt_center">357 (&lt;0.1%)</td>
+<td headers="stat_12" class="gt_row gt_center">77 (&lt;0.1%)</td>
+<td headers="stat_13" class="gt_row gt_center">107 (0.1%)</td>
+</tr>
+<tr>
+<td headers="label" class="gt_row gt_left">    &gt;= 100 Million</td>
+<td headers="n" class="gt_row gt_center"><br></td>
+<td headers="stat_1" class="gt_row gt_center">3 (&lt;0.1%)</td>
+<td headers="stat_2" class="gt_row gt_center">4 (&lt;0.1%)</td>
+<td headers="stat_3" class="gt_row gt_center">1 (&lt;0.1%)</td>
+<td headers="stat_4" class="gt_row gt_center">0 (0%)</td>
+<td headers="stat_5" class="gt_row gt_center">3 (&lt;0.1%)</td>
+<td headers="stat_6" class="gt_row gt_center">67 (&lt;0.1%)</td>
+<td headers="stat_7" class="gt_row gt_center">77 (&lt;0.1%)</td>
+<td headers="stat_8" class="gt_row gt_center">65 (&lt;0.1%)</td>
+<td headers="stat_9" class="gt_row gt_center">78 (&lt;0.1%)</td>
+<td headers="stat_10" class="gt_row gt_center">84 (&lt;0.1%)</td>
+<td headers="stat_11" class="gt_row gt_center">66 (&lt;0.1%)</td>
+<td headers="stat_12" class="gt_row gt_center">20 (&lt;0.1%)</td>
+<td headers="stat_13" class="gt_row gt_center">12 (&lt;0.1%)</td>
+</tr>
+</tbody>
+<tfoot><tr class="gt_footnotes">
+<td class="gt_footnote" colspan="15">
+<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> <span class="gt_from_md">n (%)</span>
+</td>
+    </tr></tfoot>
+</table></div>
+</div>
+
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="how-we-do-it.html"><span class="header-section-number">2</span> How we do it?</a></div>
+<div class="next"><a href="research-topics.html"><span class="header-section-number">4</span> Research topics</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav"><li><a class="nav-link" href="#finally-what-we-get"><span class="header-section-number">3</span> Finally, what we get?</a></li></ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Labor Force Survey Codebook</strong>" was written by DEPOCEN. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

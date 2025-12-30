@@ -1,0 +1,66 @@
+# Finally, what we get?
+
+```{r}
+# Load necessary libraries
+library(haven)      # For reading Stata (.dta) files
+library(dplyr)      # For data manipulation
+library(gtsummary)  # For creating summary tables
+library(labelled)   # For handling variable labels
+
+# 1. Load the dataset
+# Update the path to where your 'LFS_2010_2023.dta' is stored
+data_path <- "/Users/DucDoan/Library/CloudStorage/GoogleDrive-duc.doan@depocen.org/My Drive/DEPOCEN Data/LFS/04_clean/LFS_2010_2023.dta" 
+df <- read_dta(data_path)
+
+# 2. Data Preparation
+# Convert Stata labelled variables to R factors (using the labels as values)
+df_clean <- df %>%
+  mutate(
+    across(where(is.labelled), ~as_factor(.x)) 
+  ) %>%
+  # Select only the variables of interest for the summary
+  select(
+    year,
+    gender, 
+    rural, 
+    age, 
+    edu_category,      # Or highest_edu
+    working_hours, 
+    monthly_wage, 
+    wage_group
+  )
+
+# 3. Generate Summary Statistics Table
+# This creates a single table summarizing both categorical and continuous variables
+table_summary <- df_clean %>%
+  tbl_summary(
+    by = year, # Optional: Group by year to see trends over time
+    type = list(
+      all_continuous() ~ "continuous2",
+      all_categorical() ~ "categorical"
+    ),
+    statistic = list(
+      all_continuous() ~ c("{mean} ({sd})", "{min}, {max}"),
+      all_categorical() ~ "{n} ({p}%)"
+    ),
+    digits = all_continuous() ~ 1,
+    label = list(
+      gender ~ "Gender",
+      rural ~ "Area (Urban/Rural)",
+      age ~ "Age (Years)",
+      edu_category ~ "Education Level",
+      working_hours ~ "Weekly Working Hours",
+      monthly_wage ~ "Monthly Wage (Thousand VND)",
+      wage_group ~ "Wage Group"
+    ),
+    missing = "no" # Exclude missing values from the calculation
+  ) %>%
+  add_n() %>% # Add column with total number of non-missing observations
+  bold_labels()
+
+# Print the table
+table_summary
+```
+
+
+

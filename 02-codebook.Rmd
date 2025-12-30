@@ -1,0 +1,557 @@
+# How we do it?
+Conducting longitudinal analysis using the Vietnam Labour Force Survey (LFS) presents several challenges due to structural changes in the survey design and administrative adjustments over time. Researchers must address the following inconsistencies when harmonizing data across multiple years. In this section, we present some problems and how we deal with them.
+
+## Get started {#get-started}
+### Folder organization
+We use Stata and R (forthcoming) for data cleaning and processing. We organize and recommend organizing the working folder as follows:
+
+| Sub-folder | Description | Action |
+|:---|:---|:---|
+| `00_archived` | Archived folder |Just store no more unnecessary things |
+| `01_dofiles` | Code in Stata to clean the datasets | Run master.do only to modify cleaning |
+| `02_raw` | Raw dataset in Stata (.dta) format | Do not modify |
+| `03_temp` | Temporary files | Do not modify |
+| `04_clean` | Cleaned data in Stata (.dta) format | Download and use |
+| `05_codebook` | Questionnaire and codebook | Access questionnaire and codebook here |
+
+Before running any do-files, please set up the working directory by running the code below:
+
+### Setting up the environment
+```stata
+* --- SETUP DIRECTORY ---
+if "`c(username)'" == "usename" { // IMPORTANT: Replace your username and your directory path here to re-run
+    global root         "/Users/username/GoogleDrive/DEPOCEN Data/LFS"
+    global dofiles      "01_dofiles"
+    global raw          "02_raw"
+    global temp         "03_temp"
+    global clean        "04_clean"
+    global codebook     "05_codebook"
+}
+
+cd "$root"
+
+* List of all years to process
+local years 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 // IMPORTANT: We use local these years to clean from 2010 to 2023 in a loop, you just need keep years that you want to clean (note that you need run all code when use `local` or change it to `global`)
+/*--------------------------------------------------------------------------- */
+```
+
+## Inconsistent variable names
+Variable names and the ordering of questions frequently change between survey waves. For instance, the variable for `age` may be coded as `m1c2` in one year and `c02` in another. To facilitate analysis, we have compiled comprehensive metadata mapping variable names and labels for each year, which is available in the `metadata/` folder.
+
+To have a look on variable names and value labels for each year, you can run the following code:
+
+### Create codebook {-}
+```stata
+* ---------------------------------------------------------------------------
+**# 0. CREATE CODEBOOK
+* ---------------------------------------------------------------------------
+foreach y of local years {
+	* Create codebook following World Bank standard
+	cap iecodebook template using "$codebook/codebook_`y'.xlsx", replace
+}
+```
+
+## Choosing the list of variables for cleaning 
+Although the LFS questionnaire are rich in information, we only select a subset of variables that are commonly used in empirical research (as using as control variables). The selected variables are listed in the table below:
+
+| Originial name (2023) | Consistent name | Label |
+|:---|:---|:---|
+| **Identification** |
+| matinh | province | Province |
+| mahuyen | district | District |
+| maxa | commune | Commune |
+| madiaban | ea | Enumeration Area (EA) |
+| thangdt | survey_month | Survey Month |
+| soho | indv_id | Individual ID |
+| ttnt | rural | Urban / Rural Area |
+| final_w | weight | Sample Weight |
+| region6 | region6 | Region (6 regions) |
+| region8 | region8 | Region (8 regions) |
+| **Demographics** |
+| c02 | gender | Age (Years) |
+| kinh | kinh | Ethnicity (Kinh majority) |
+| c06 | live_vietnam | Currently residing in Vietnam |
+| c08 | marital_stt | Marital status |
+| **Education & training** |
+| c21 | educ | Highest General Education Level |
+| c23b | field_training | Field of Training Code |
+| c23c | grad_year | Year of Graduation |
+| c22a | driver_license | Primary Vocational / Driving License | 
+| c22b | vocational_training | Intermediate Professional |
+| c22c | college | College degree | 
+| c22d | university | University degree |
+| c22e | master | Post-graduate degree |
+| c22f | doctor | PhD / Doctorate |
+| **Employment status** |
+| c25 | employed | Worked for pay/profit (at least 1h in last 7 days) |
+| c26 | having_biz | Self-employed/Business for income (last 7 days) |
+| c27 | unpaid_job | Unpaid family work (last 7 days) |
+| hdkt19 | hdkt | Employment Status (Labor Force Status)
+| tuoild | working_age | Working Age Population | 
+| **Main job characteristics** |
+| c47b | occupation_id | Occupation code (ISCO) |
+| c49b | industry_id | Industry code (VSIC) |
+| c50 | firm_type | Type of ownership |
+| c51 | emp_status | Business registration status|
+| c56 | position | Employment position |
+| c57 | contract_type | Type of labor contract |
+| c60 | years_exp | Job tenure (years) |
+| c52 | working_hours | Actual Hours Worked (last 7 days) |
+| informal_employment | informal_emp | Informal employment status |
+| **Wage & insurance** |
+| c54 | monthly_wage | Total monthly wage (VND) |
+| c55 | mainjob_wage | Specific wage/salary (main job) |
+| c58 | social_insurance | Social insurance participation |
+| c59 | insurance_type | Type of Social Insurance (Mandatory/Voluntary)  |
+
+The list of selected variables, along with their standardized names and labels, are stored in the [`lfs_metadata.xlsx`](https://docs.google.com/spreadsheets/d/1FV-XVXdlQ4xWuPtSuf9BuwxyR8YNBTO0/edit?gid=1680090484#gid=1680090484) file in the `codebook/` folder. If you want to change the list of variables, just change the column choice to `1` to add more variables.
+
+### Automatically generate the cleaning codes {-}
+This code will help you to automatically choose and rename variables following the list of variables that you choose in [`lfs_metadata.xlsx`](https://docs.google.com/spreadsheets/d/1FV-XVXdlQ4xWuPtSuf9BuwxyR8YNBTO0/edit?gid=1680090484#gid=1680090484). 
+
+```stata
+* ---------------------------------------------------------------------------
+**# 1. SELECT, RENAME AND APPEND
+* ---------------------------------------------------------------------------
+import excel "$codebook/lfs_metadata.xlsx", sheet("codebook") firstrow clear
+
+foreach y of local years {
+    preserve 
+    
+    cap confirm variable choice`y'
+    if _rc {
+        restore
+        display as error "Skipping `y' - Metadata column choice`y' not found."
+        continue
+    }
+
+    * Keep only selected variables
+    keep if choice == 1
+    
+    * Drop rows where the variable name for this specific year is missing
+    drop if missing(lfs`y')
+    
+    local N = _N 
+    
+    * Initialize the file
+    file open myfile using "$temp/rename_`y'.do", write text replace
+    
+    * Initialize list of standardized variables to keep
+    local vars_to_keep ""
+
+    * --- PASS 2: RENAME ---
+    file write myfile "* --- Renaming Variables ---" _n
+    
+    forval i = 1/`N' {
+        local std_var   = name[`i']
+        local raw_var   = lfs`y'[`i']
+        
+        * Write Rename Command
+        local ren_cmd = `"cap ren `raw_var' `std_var'"'
+        file write myfile `"`ren_cmd'"' _n
+        
+        * Accumulate list of variables to keep
+        local vars_to_keep "`vars_to_keep' `std_var'"
+    }
+    
+    file write myfile "" _n 
+
+    * --- PASS 3: KEEP ONLY SELECTED VARIABLES ---
+    file write myfile "* --- Robust Keep ---" _n
+    file write myfile "local target_vars " (char(34)) "`vars_to_keep'" (char(34)) _n
+    file write myfile "local final_keep_list" _n
+    file write myfile "foreach v of local target_vars {" _n
+    file write myfile "    cap confirm variable " (char(96)) "v" (char(39)) _n
+    file write myfile "    if _rc == 0 {" _n
+    file write myfile "        local final_keep_list " (char(96)) "final_keep_list" (char(39)) " " (char(96)) "v" (char(39)) _n
+    file write myfile "    }" _n
+    file write myfile "}" _n
+    
+    file write myfile "if " (char(34)) (char(96)) "final_keep_list" (char(39)) (char(34)) " != " (char(34)) (char(34)) " {" _n
+    file write myfile "    keep " (char(96)) "final_keep_list" (char(39)) _n
+    file write myfile "}" _n
+    
+    file close myfile
+    restore
+}
+```
+
+### Execute the automatic cleaning dofiles {-}
+```stata
+* --- EXECUTE RENAME & DESTRING ---
+foreach y of local years {
+    display as text "Loading Raw Data for `y'..."
+    * Robust File Loading (Try common name variations)
+    local file_found 0
+    foreach fname in "LFS`y'.dta" "LFS `y'.dta" "LFS_`y'.dta" "lfs`y'.dta" {
+        cap confirm file "$raw/`fname'"
+        if _rc == 0 {
+            use "$raw/`fname'", clear
+            local file_found 1
+            break
+        }
+    }
+    
+    if `file_found' == 0 {
+        display as error "  -> Error: Could not find raw file for `y'. Skipping."
+        continue
+    }
+    
+    * Run the generated do-file
+    do "$temp/rename_`y'.do"
+    
+    rename *, lower
+    
+    * Destring
+    foreach var of varlist _all {
+        cap destring `var', replace
+    }
+    
+    cap drop AGE // Exist overlap variables in some years
+    cap drop year
+    gen year = `y'
+    
+    save "$temp/LFS`y'_Renamed.dta", replace
+}
+```
+
+## Inconsistent in specific values
+In many cases, the value labels for categorical variables change over survey waves. For example, the coding for employment status or education levels may differ between survey waves.
+
+We also deal with these problems in the cleaning process to standardize the datasets across years through a loop.
+
+### Define consitent value labels {-}
+First, we define a consistent set of label values across year, so that we clean each year to harmonize to this benchmark. Note that you can modify the set of label it as you want.
+
+```stata
+foreach y of local years {
+    display as text "Cleaning Year: `y'"
+    
+    cap confirm file "$temp/LFS`y'_Renamed.dta"
+    if _rc {
+        display as error "  -> Skipping: Renamed file not found."
+        continue
+    } // Note that you need to run all code for the loop
+
+* --- A. DEFINE LABELS ---
+    label define marital_stt 1 "Never married" 2 "Married" 3 "Widowed" 4 "Divorced" 5 "Separated"
+    label define contract    1 "Permanent" 2 "1-3 years" 3 "3m-1y" 4 "<3m" 5 "Task-based" 6 "Verbal" 7 "No contract"
+    label define firm_type   1 "Agri hh business" 2 "SOEs & public" 3 "Cooperative" 4 "Private" 5 "FDI" 6 "Others"
+    label define gender      1 "Male" 2 "Female"
+    label define edu_std     1 "Never attended" ///
+                             2 "Incomplete Primary" ///
+                             3 "Primary" ///
+                             4 "Lower Secondary" ///
+                             5 "High School" ///
+                             6 "Intermediate (Trung cap)" ///
+                             7 "College (Cao dang)" ///
+                             8 "University (Dai hoc)" ///
+                             9 "Post-graduate (Tren DH)"
+    label define edu_cat     1 "Less than Primary" ///
+                             2 "Basic Education" ///
+                             3 "High School" ///
+                             4 "Vocational" ///
+                             5 "University/College" ///
+                             6 "Post-Grad"
+    label define wage_lbl    1 "No income" 2 "< 1 Million" 3 "1-10 Million" 4 "10-20 Million" ///
+                             5 "20-50 Million" 6 "50-100 Million" 7 ">= 100 Million"
+    label define yesno       1 "Yes" 2 "No"
+
+    cap label values gender gender
+    cap label values marital_stt marital_stt
+    cap label values contract contract
+    cap label values social_insurance yesno
+```
+
+### Education variable {-}
+From 2010 to 2013, the education variable is coded on a 0-10 scale, while from 2014 to 2019, it is coded on a 1-9 scale. From 2020 onwards, the survey separates general education levels and vocational/professional degrees into different variables. We merge these to create a consistent education variable across all years.
+```stata
+* --- B. HARMONIZE EDUCATION ---
+gen highest_edu = .
+    gen edu_category = .
+    
+    cap confirm variable edu
+    if !_rc {
+        * Construct 1-9 Scale (from 2010 to 2013, exist 0)
+        if `y' <= 2013 {
+            recode edu (0=1) (1=2) (2=3) (3=4) (4=5) (5=5) (6=6) (7 8=7) (9=8) (10=9), gen(ed_tmp)
+            replace highest_edu = ed_tmp
+            drop ed_tmp
+        }
+        else if `y' >= 2014 & `y' <= 2019 {
+             replace highest_edu = edu
+        }
+        else if `y' >= 2020 { // (from 2020, this variable separates into 2, we combine two)
+            replace highest_edu = edu 
+            * Update with Vocational/Technical Degrees (Highest wins)
+            foreach v in vocational_training college university master doctor {
+                cap confirm variable `v'
+                if !_rc {
+                    if "`v'"=="vocational_training" replace highest_edu = 6 if `v' == 1
+                    if "`v'"=="college"             replace highest_edu = 7 if `v' == 1
+                    if "`v'"=="university"          replace highest_edu = 8 if `v' == 1
+                    if "`v'"=="master" | "`v'"=="doctor" replace highest_edu = 9 if `v' == 1
+                }
+            }
+        }
+        replace highest_edu = . if highest_edu == 99
+        
+        * Construct 1-6 Category
+        replace edu_category = 1 if highest_edu <= 2
+        replace edu_category = 2 if highest_edu == 3 | highest_edu == 4
+        replace edu_category = 3 if highest_edu == 5
+        replace edu_category = 4 if highest_edu == 6
+        replace edu_category = 5 if highest_edu == 7 | highest_edu == 8
+        replace edu_category = 6 if highest_edu == 9
+    }
+    label values highest_edu edu_std
+    label values edu_category edu_cat
+    
+    * Drop temporary education variables
+    cap drop edu driver_license vocational_training college university master doctor
+```
+
+### Firm type variable {-}
+From 2015, the firm type code changed from 8 categories to 12 categories (more detailed). We harmonize this variable into a consistent and simple firm type variable across all years. We code it into 6 types, including: (1) Agricultural household business, (2) State-owned enterprises & public sector, (3) Cooperatives, (4) Private sector, (5) Foreign Direct Investment (FDI), and (6) Others (only for 2018+).
+```stata
+* --- C. HARMONIZE FIRM TYPE ---
+    cap confirm variable firm_type
+    if !_rc {
+         gen firm_type_clean = .
+         summarize firm_type, detail
+         local max_val = r(max)
+         
+         * Detailed Codes (1-13) found in many years
+         if `max_val' > 6 { 
+            replace firm_type_clean = 1 if inlist(firm_type, 1,2,3)
+            replace firm_type_clean = 3 if firm_type == 4
+            replace firm_type_clean = 4 if inlist(firm_type, 5,6)
+            replace firm_type_clean = 2 if inlist(firm_type, 7,8,9,10,11)
+            replace firm_type_clean = 5 if firm_type == 12 | firm_type == 11 // Check year specifics if strictly needed
+            replace firm_type_clean = 6 if firm_type >= 13
+         }
+         else {
+            * Simple Codes (1-6)
+            replace firm_type_clean = 1 if inlist(firm_type, 1,2)
+            replace firm_type_clean = 3 if firm_type == 3
+            replace firm_type_clean = 4 if firm_type == 4
+            replace firm_type_clean = 2 if firm_type == 5
+            replace firm_type_clean = 5 if firm_type == 6
+         }
+		 drop firm_type 
+		 ren firm_type_clean firm_type
+         label values firm_type firm_type
+    }
+```
+
+### Wage variable {-}
+This wage variable is constructed as a categorical variable from 2019 to 2022, the rest of years is in continuous format (VND). So that we create a consistent wage variable in category format for all years.
+
+```stata
+* --- D. HARMONIZE WAGE ---
+    gen wage_group = .
+    gen double wage_amount = . 
+
+    cap confirm variable monthly_wage
+    if !_rc {
+        
+        * DETECT DATA TYPE (Continuous vs Categorical)
+        summarize monthly_wage, detail
+        local max_val = r(max)
+        
+        * CASE A: CONTINUOUS DATA (e.g. 2010-2018, 2023)
+        if `max_val' > 100 {
+            display as text "  -> Year `y': Detected CONTINUOUS wage data."
+            
+            * 1. Clean Amount: Filter out small integer codes
+            replace wage_amount = monthly_wage if monthly_wage >= 100
+            
+            * 2. Calculate Wage Group
+            gen double wage_temp = wage_amount * 1000
+            
+            replace wage_group = 1 if monthly_wage <= 0 
+            replace wage_group = 2 if wage_temp > 0 & wage_temp < 1000000
+            replace wage_group = 3 if wage_temp >= 1000000 & wage_temp < 10000000
+            replace wage_group = 4 if wage_temp >= 10000000 & wage_temp < 20000000
+            replace wage_group = 5 if wage_temp >= 20000000 & wage_temp < 50000000
+            replace wage_group = 6 if wage_temp >= 50000000 & wage_temp < 100000000
+            replace wage_group = 7 if wage_temp >= 100000000 & wage_temp < .
+            
+            drop wage_temp
+        }
+        
+        * CASE B: CATEGORICAL DATA (e.g. 2019-2022)
+        else {
+            display as text "  -> Year `y': Detected CATEGORICAL wage data."
+            replace wage_group = monthly_wage if monthly_wage >= 1 & monthly_wage <= 7
+        }
+    }
+
+    label values wage_group wage_lbl
+    cap drop monthly_wage
+    rename wage_amount monthly_wage
+```
+
+## Outliers and invalid codes
+There are some obvious outliers and invalid codes in the datasets that we need to clean. For example, negative values in age, working hours, or monthly wage. We deal with these problems in the cleaning process to set them as missing values.
+```stata
+* --- E. CLEAN OUTLIERS & INVALID CODES ---
+	* Survey months (Should be 1-12)
+	cap replace survey_month = . if !inrange(survey_month, 1, 12)
+	
+	* Marital status (9/0 often unknown)
+	cap replace marital_stt = . if marital_stt == 9 | marital_stt == 0
+	
+	* Education
+	cap replace edu = . if edu == 99
+	cap replace graduate_year = . if graduate_year < 1950 | graduate_year > 2024
+	cap replace training_field = . if training_field == 0
+	
+    * Working hours (>112 is physically unlikely 16h*7d)
+    cap replace working_hours = . if working_hours > 112
+    cap replace working_hours = . if working_hours == 99 & `y' <= 2011
+    
+    * IDs (Outliers)
+    cap replace occupation_id = . if occupation_id > 99999 | occupation_id < 0
+    cap replace industry_id = . if industry_id > 99999 | industry_id < 0
+    
+    * Employment (Only 1=Yes, 2=No)
+    foreach v in employed having_biz unpaid_job {
+        cap replace `v' = . if !inlist(`v', 1, 2)
+    }
+```
+
+## Inconsistent in location code
+The number and level of administrative units has changed over time since the late 1980s. In most cases the changing of provincial boundaries was either a splitting or aggregating of existing provinces as opposed to districts being reallocated between provinces. The location codes also change within surveys and across data sources.
+
+*Consult this [website](https://danhmuchanhchinh.nso.gov.vn/Doi_Chieu_Moi.aspx) for the updates and comparision from GSO.*
+
+In these datasets, we have a dataset on consistent location across year to deal with this problem.
+
+### Consistent location mapping {-}
+
+```stata
+
+```
+
+## Inconsistent in industry codes
+Vietnam statistics office has changed industry classification system over time. In total, we have three times of change in industry code in administrative data. First, in 1998, from ISIC Rev. 2 to ISIC Rev. 3. Second change in 2007, from ISIC Rev. 3 to VSIC 2007. The lastest change in 2018 is the updated version of VSIC, VSIC 2018. 
+
+The datasets include a mapping file to convert industry codes from different years to a consistent classification.
+
+You can also consult Brian McCaig notes on this problem [here](https://sites.google.com/site/briandmccaig/notes-on-vhlsss).
+
+### Consistent industry code mapping {-}
+
+```stata
+
+```
+
+## Final step
+Finally, we do the final cleaning and labeling for all variables, and save the cleaned dataset for each year.
+```stata
+* --- F. LABEL, ORDER VARIABLES ---
+
+	* Administrative & Identification
+	cap label variable province      "Province / City"
+	cap label variable district      "District"
+	cap label variable commune       "Commune"
+	cap label variable ea            "Enumeration Area (EA)"
+	cap label variable survey_month  "Survey Month"
+	cap label variable hhid          "Household ID"
+	cap label variable indv_id       "Person ID (Line number)"
+	cap label variable rural         "Urban / Rural Area"
+	cap label variable weight        "Survey Weight"
+	cap label variable region6       "Economic Region (6 Regions)"
+	cap label variable region8       "Economic Region (8 Regions)"
+
+	* Demographics
+	cap label variable hhh_rel       "Relationship to Household Head"
+	cap label variable gender        "Gender"
+	cap label variable age           "Age (Solar Year)"
+	cap label variable dob_m         "Month of Birth"
+	cap label variable dob_y         "Year of Birth"
+	cap label variable kinh          "Ethnicity (1=Kinh, 2=Other)"
+	cap label variable live_vietnam  "Currently residing in Vietnam"
+	cap label variable marital_stt   "Marital Status"
+
+	* Education
+	cap label variable edu           "Highest General Education Level (Raw)"
+	cap label variable highest_edu   "Highest Education Level (Harmonized 1-9)"
+	cap label variable edu_category  "Education Category (Harmonized 1-6)"
+	cap label variable training_field "Field of Training (Code)"
+	cap label variable graduate_year "Year of Graduation"
+	cap label variable driver_license    "Has Primary Vocational / Driving License"
+	cap label variable vocational_training "Has Intermediate Professional Degree"
+	cap label variable college       "Has College Degree"
+	cap label variable university    "Has University Degree"
+	cap label variable master        "Has Master Degree"
+	cap label variable doctor        "Has PhD / Doctorate"
+
+	* Employment Status
+	cap label variable employed      "Worked for pay/profit in last 7 days"
+	cap label variable having_biz    "Self-employed/Business in last 7 days"
+	cap label variable unpaid_job    "Unpaid family work in last 7 days"
+	cap label variable emp_old_def   "Employed (Harmonized Pre-2021 Definition)"
+	cap label variable break_2021    "Dummy: 2021+ Survey (ICLS-19 Break)"
+	cap label variable hdkt          "Employment Status (Derived)"
+	cap label variable working_age   "Working Age Population"
+	cap label variable informal_emp  "Informal Employment Status"
+
+	* Main Job Characteristics
+	cap label variable occupation_id "Occupation Code (ISCO)"
+	cap label variable industry_id   "Industry Code (VSIC)"
+	cap label variable sector_broad  "Broad Economic Sector (Agri/Ind/Serv)"
+	cap label variable firm_type     "Type of Ownership / Economic Sector"
+	cap label variable regristed_firm "Business Registration Status"
+	cap label variable position      "Status in Employment (Position)"
+	cap label variable contract      "Labor Contract Type"
+	cap label variable years_exp     "Job Tenure (Years)"
+
+	* Income & Hours
+	cap label variable monthly_wage  "Total Monthly Income (Thousand VND)"
+	cap label variable wage_group    "Monthly Wage Group (Categorical 1-7)"
+	cap label variable mainjob_wage  "Wage from Main Job (Thousand VND)"
+	cap label variable working_hours "Actual Hours Worked (Last 7 days)"
+
+	* Insurance
+	cap label variable social_insurance "Participates in Social Insurance"
+	cap label variable insurance_type   "Type of Social Insurance"
+	
+    
+  * Order final variables (include edu_category)
+    cap order year province district hhid rural indv_id ///
+              gender age live_vietnam marital_stt ///
+              highest_edu edu_category
+    
+    compress
+    save "$clean/LFS`y'_Cleaned.dta", replace
+}
+
+display "{hline}"
+display as text "Done! All years clean successfully."
+```
+
+## Append data (optional)
+You can append all cleaned datasets into a single file for a repeated cross-section datasets.
+
+```stata
+* Append from 2010 to 2023
+use "$clean/LFS2023_Cleaned.dta", clear
+append using "$clean/LFS2022_Cleaned.dta" ///
+             "$clean/LFS2021_Cleaned.dta" ///
+             "$clean/LFS2019_Cleaned.dta" ///
+             "$clean/LFS2018_Cleaned.dta" ///
+             "$clean/LFS2017_Cleaned.dta" ///
+             "$clean/LFS2016_Cleaned.dta" ///
+             "$clean/LFS2015_Cleaned.dta" ///
+             "$clean/LFS2014_Cleaned.dta" ///
+             "$clean/LFS2013_Cleaned.dta" ///
+             "$clean/LFS2012_Cleaned.dta" ///
+             "$clean/LFS2011_Cleaned.dta" ///
+             "$clean/LFS2010_Cleaned.dta", force
+            
+save "$clean/LFS_2010_2023.dta", replace
+```
+
+*To be continued...*

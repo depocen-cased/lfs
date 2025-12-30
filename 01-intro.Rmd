@@ -1,0 +1,67 @@
+# Introduction {#intro}
+
+## Overview about Labour Force Survey Data {#overview}
+The Vietnam Labour Force Survey (LFS) is a nationally representative sample survey implemented as part of the country's national statistical program. Its primary objective is to collect detailed data on the labor market participation of the population aged 15 and older, as well as to monitor the labor activities of individuals aged 5 to 17 to assess child labor issues. Conducted by the General Statistics Office of Vietnam (GSO)—increasingly referred to in international contexts as the National Statistics Office (NSO)—the survey serves as the principal source for compiling national statistical indicators on employment, unemployment, underemployment, and worker earnings.
+
+The survey was conducted first in 2006-2007 by Ministry of Labor, Invalids and Social Affairs (MOLISA). Since 2010, the survey has been conducted annually by GSO with the standardized methodology and questionnaire design and the technical support from the International Labour Organization (ILO).
+
+### Questionnaire structure {#questionnaire}
+The LFS questionnaires are structured around core modules that remain consistent across years to ensure comparability, alongside special modules that are introduced periodically to address specific policy concerns or emerging labor market trends. You can find the full questionnaires [here](https://drive.google.com/drive/folders/1DHuvU_jMIa_jwt7CMZHqqPNyOPc5iQPz).
+
+#### Core Modules
+The core modules serve as the foundation of the survey, capturing essential demographic and employment data.
+
+| Part | Description | Key information collected |
+|:---|:---|:---|
+| Part 1 | Characteristics of household’s members | Relationship to household head, sex, month/year of birth, age, ethnicity (added in later years), and residency status (present in Vietnam or abroad). |
+| Part 2 | Characteristics of respondents | Marital status, duration of residence, migration history (previous residence, reasons for moving), education level (highest degree/certificate obtained), and vocational training. |
+| Part 3 | Employment status | Labor market participation in the last 7 days (working for pay/profit, temporary absence, reasons for not working), agricultural activities for family use, and job search activities.
+| Part 4 | The main job | Details on the main job (occupation, industry, economic sector, employment status), type of labor contract, social insurance participation, hours worked, and monthly income (wage/salary). |
+| Part 5 | Secondary job | Information on secondary jobs (industry, hours worked, income), total hours worked across all jobs, and underemployment status (desire and availability to work more hours). |
+| Part 6 | Unemployment and inactivity | Job search behavior (methods, duration), availability for work, reasons for not seeking work (e.g., schooling, disability, discouraged workers), and previous employment history for those currently unemployed. |
+
+#### Special Modules 
+While the core structure remains stable, the questionnaire evolves to capture specific socioeconomic contexts.
+
+| Topic | Year | Special Module Description |
+|:---|:---|:---|
+| Informal employment | 2011 | Included specific questions on identifying informal employment characteristics. |
+| Skill mismatch | 2017 | Added Section C to check if workers' jobs match their training field/level. |
+| Migration | 2018 | Detailed questions on migration history (origin, reason) and previous job history. |
+| Covid-19 | 2021 & 2022 | Added a dedicated module "Impact of Covid-19 Pandemic" to assess how the pandemic affected employment status (job loss, reduced hours, income changes) and coping strategies (government support, changing jobs). |
+| IT application in job | 2022 | Introduced specific questions regarding Information Technology (IT) application in work (online selling, remote work) to measure digital transformation in the labor market. |
+| Living standard | 2023 | Added a module on "Household Living Status" to gather data on household income sources, expenditure patterns, access to social services, and food security. |
+
+Recent surveys (e.g., 2021, 2022) have expanded Part 2 to include detailed questions on household members working or residing abroad, capturing migration flows and remittances.
+
+### Survey methodology {#methodology}
+#### Target population
+The survey targets the population aged 15 years and older residing in Vietnam. In addition, specific questions assess the labor activities of children aged 5 to 17 years to monitor child labor, though the primary labor force indicators focus on the working-age population (15+).
+
+#### Sampling strategy
+The LFS sample is drawn from the master sampling frame established by the Population and Housing Census, which is updated every ten years. For example, the 2010-2020 surveys were based on the 2009 Census frame, while surveys from 2021 onwards utilize the 2019 Census frame. You may check the specific documentation for each survey year, as stratum definitions and primary sampling units (PSUs) may differ.
+
+For the most recent round, the 2025 survey cycle, the sampling method is a stratified two-stage design:
+
+1. Stage 1 (Enumeration Areas): The primary sampling units are Enumeration Areas (EAs) defined during the 2019 Census. EAs selected in previous years are often retained to ensure continuity.
+
+2. Stage 2 (Households): Households are selected from within these EAs using systematic random sampling.
+
+#### Data collection
+* Respondent: Information is collected directly from respondents via face-to-face interviews. In cases where a household member is absent, a proxy respondent (usually the household head or a knowledgeable adult) may provide information, though direct response is preferred for accuracy regarding income and hours worked.
+
+* Reference Period: The reference period for employment status is generally the last 7 days preceding the interview date. Income questions typically refer to the last month.
+
+* Frequency: Since 2010, the GSO conducts the survey monthly, with results aggregated to produce quarterly and annual estimates.
+
+#### Key definitions
+1. Employed:
+
+* Prior to 2021: Persons aged 15+ who worked for at least 1 hour in the reference week for pay, profit, or family gain (including producing agricultural products for self-consumption if significant).
+
+* From 2021 onwards (ICLS 19 standards): Persons aged 15+ who worked for at least 1 hour for pay or profit. Those engaged exclusively in the production of goods and services for their own family's use (subsistence farming, livestock, construction) are excluded from the employed category and classified as "Own-use production workers".
+
+2. Unemployed: Persons aged 15+ who met three criteria: (1) did not work during the reference period, (2) were available for work, and (3) had actively sought work.
+
+3. Underemployed: Employed persons who worked fewer than 35 hours per week, wanted to work more hours, and were available to do so.
+

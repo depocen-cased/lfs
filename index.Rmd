@@ -1,0 +1,45 @@
+--- 
+title: "Labor Force Survey Codebook"
+author: "DEPOCEN"
+# date: "`r Sys.Date()`"
+site: bookdown::bookdown_site
+output: bookdown::gitbook
+documentclass: book
+bibliography: [book.bib, packages.bib]
+biblio-style: apalike
+link-citations: yes
+github-repo: rstudio/bookdown-demo
+description: "This is codebook for Vietnam Labor Force Survey datasets built by DEPOCEN."
+---
+
+# Labor Force Survey Codebook {-}
+**Development and Polcies Research Center (DEPOCEN)**
+
+*Ver. 1.0 (December 2025)*
+
+## What is this codebook? {-}
+As you may know about administrative data in Vietnam and other developing countries, data quality and consistency can vary significantly across different survey waves. This inconsistency poses challenges in usage and reproducibility for researchers in various social science fields, especially economics. The Vietnam Labor Force Survey (LFS), one of the main administrative data sources in Vietnam, is no exception to this issue.
+
+We develop this codebook to address these challenges by providing consistent cleaning code and a usage guideline for the dataset. This codebook aims to: (1) help researchers at DEPOCEN and elsewhere better understand and use the LFS dataset consistently for research and consultancy purposes; (2) promote efforts for transparency and reproducibility.
+
+We believe that sharing this resource with the broader research community can enhance transparency and reproducibility in studies utilizing the LFS data. Therefore, we decided to publish this codebook as an open-access resource.
+
+## Team and contributors {-}
+This codebook was primarily developed by DEPOCEN's researchers: Manh-Duc Doan (PI), Viet Lien Nguyen, and Ngoc Anh Nguyen (supervisor). We would like to thank Ngoc-Minh Nguyen and Ma Hai Doan for their cleaning code and main variable list.
+
+We are grateful for the comments and support of other DEPOCEN researchers, including Ha My Bui, Quang Thanh Tran, Le Vu Huy, and Tuong Vy Phan.
+
+## Contact us {-}
+The Labor Force Survey Data is collected annually and frequently used for empirical research. We aim to regularly revise this codebook to correct and update this resource so that it remains a living document and a helpful tool for economics researchers. Please send us your comments and suggestions, or let us know if this codebook has been useful to you in any way, at:
+
+`duc.doan@depocen.org` *(Manh-Duc Doan, PI of ver. 1.0)*
+
+We'd love to hear from you!
+
+This is the version **1.0**, published in *26 Dec 2025 (monthly updated).*
+
+## License {-}
+All content in this codebook is licensed under a [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/), which permits non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.
+
+Concerning the datasets, since the data resources are not publicly available, they are considered DEPOCEN's property. Only DEPOCEN's staff can directly access the data. For data access outside DEPOCEN, you may read FAQs for more details.
+
