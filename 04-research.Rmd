@@ -1,4 +1,3 @@
 # Research topics
 
-## Minimum wage {-} 
-### How to calculate minimum wage from LFS data? {-} 
+
